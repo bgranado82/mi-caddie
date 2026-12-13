@@ -87,7 +87,7 @@ document.getElementById("newTask").value="";save()}
 function tab(n,btn){document.querySelectorAll("[data-tab]").forEach(x=>x.style.display=(x.dataset.tab===n||(n==="agentes"&&x.dataset.tab==="agentes2"))?"block":"none");document.querySelectorAll("#tabbar button").forEach(b=>b.classList.remove("on"));btn.classList.add("on");window.scrollTo(0,0)}
 function msgBob(){const v=document.getElementById("bobMsg").value.trim();if(!v)return;state.msgs=state.msgs||[];state.msgs.unshift({t:v,at:new Date().toISOString()});document.getElementById("bobMsg").value="";save();renderMsgs()}
 function renderMsgs(){const el=document.getElementById("bobMsgs");if(el)el.innerHTML=(state.msgs||[]).map(m=>`<li>${m.t}<div class="mut">${new Date(m.at).toLocaleString("es-ES")}</div></li>`).join("")}
-state.folders.forEach(f=>f.tasks=f.tasks.filter(t=>!/Auditar Plentzia/.test(t)));render();renderMsgs();
+state.folders.forEach(f=>f.tasks=f.tasks.filter(t=>!/Auditar Plentzia/.test(t)));state.decisions=state.decisions.filter(d=>!/Negurigane|Ourense|Vídeo Nochevieja/.test(d.t));render();renderMsgs();
 
 document.getElementById("loginForm").addEventListener("submit",e=>{e.preventDefault();signIn()});
 const SB=window.CADDIE_CONFIG; let session=JSON.parse(localStorage.getItem("caddieSession")||"null");
