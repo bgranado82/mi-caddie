@@ -35,8 +35,8 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:24px}
 <p class="mut" id="syncStatus">Inicia sesión con tu correo para sincronizar. Primera vez: crea la cuenta con el botón de abajo.</p>
 <form id="loginForm" autocomplete="on"><input id="email" name="username" type="email" placeholder="tu correo" autocomplete="username">
 <input id="password" name="password" type="password" placeholder="contraseña" autocomplete="current-password">
-<div class="row"><button type="submit">Entrar</button>
-<button type="button" class="ghost" onclick="signUp()">Crear cuenta</button></div></form></div>
+<div class="row" id="loginBtns"><button type="submit">Entrar</button>
+<button type="button" class="ghost" onclick="signUp()">Crear cuenta</button></div></form><div class="row" id="logoutRow" style="display:none"><button class="ghost" onclick="signOut()">Cerrar sesión</button></div></div>
 <div id="private" style="display:none"><h2>Esperan tu OK</h2><div id="decisions"></div>
 <h2>Módulos</h2>
 <div class="card"><strong>Coach Borja</strong><p class="mut">Tu app de entreno, dieta, peso y golf, integrada en Mi Caddie.</p>
@@ -80,11 +80,12 @@ async function signUp(){try{const j=await sbAuth("signup",{email:email.value,pas
 async function signIn(){try{session=await sbAuth("token?grant_type=password",{email:email.value,password:password.value});localStorage.setItem("caddieSession",JSON.stringify(session));pull()}catch(e){syncStatus.textContent=e.message}}
 async function pull(){if(!session)return;try{const r=await fetch(SB.supabaseUrl+"/rest/v1/app_state?select=data",{headers:{apikey:SB.supabaseKey,Authorization:"Bearer "+session.access_token}});const rows=await r.json();
 if(rows.length&&rows[0].data&&rows[0].data.folders){state=rows[0].data;localStorage.setItem("panelBorja",JSON.stringify(state));render()}
-document.getElementById("private").style.display="block";syncStatus.textContent="Sincronizado ✓ "+new Date().toLocaleTimeString("es-ES");push()}catch(e){syncStatus.textContent="Sin sincronizar: "+e.message}}
+document.getElementById("private").style.display="block";document.getElementById("loginForm").style.display="none";document.getElementById("logoutRow").style.display="flex";syncStatus.textContent="Sincronizado ✓ "+new Date().toLocaleTimeString("es-ES");push()}catch(e){syncStatus.textContent="Sin sincronizar: "+e.message}}
 let pushTimer;function push(){if(!session)return;clearTimeout(pushTimer);pushTimer=setTimeout(async()=>{
 const uid=JSON.parse(atob(session.access_token.split(".")[1])).sub;
 await fetch(SB.supabaseUrl+"/rest/v1/app_state",{method:"POST",headers:{apikey:SB.supabaseKey,Authorization:"Bearer "+session.access_token,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates"},body:JSON.stringify({user_id:uid,data:state,updated_at:new Date().toISOString()})});
-document.getElementById("private").style.display="block";syncStatus.textContent="Sincronizado ✓ "+new Date().toLocaleTimeString("es-ES")},600)}
+document.getElementById("private").style.display="block";document.getElementById("loginForm").style.display="none";document.getElementById("logoutRow").style.display="flex";syncStatus.textContent="Sincronizado ✓ "+new Date().toLocaleTimeString("es-ES")},600)}
+function signOut(){localStorage.removeItem("caddieSession");location.reload()}
 const _save=save; save=function(){_save();push()};
 if(session)pull();
 
