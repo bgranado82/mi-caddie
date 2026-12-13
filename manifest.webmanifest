@@ -1,1 +1,16 @@
-{"background_color":"#0f2e2b","display":"standalone","icons":[],"name":"Mi Caddie","short_name":"Mi Caddie","start_url":".","theme_color":"#0f2e2b"}
+{
+ "background_color": "#0f2e2b",
+ "display": "standalone",
+ "icons": [
+  {
+   "src": "icon.jpg",
+   "sizes": "any",
+   "type": "image/jpeg",
+   "purpose": "any"
+  }
+ ],
+ "name": "Mi Caddie",
+ "short_name": "Mi Caddie",
+ "start_url": ".",
+ "theme_color": "#0f2e2b"
+}
