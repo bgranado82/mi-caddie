@@ -32,6 +32,11 @@ button:active{transform:scale(.97)}button.ghost{background:#e9f0ed;color:var(--i
 ul{margin:12px 0 0;padding:0;list-style:none}li{margin:8px 0;background:#f3f7f5;border-radius:14px;padding:10px 13px}
 input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:16px;font-size:16px;margin:4px 0 10px;background:#fbfdfc}
 input[type=checkbox]{width:19px;height:19px;accent-color:#0d4a3f;vertical-align:-4px}
+#tabbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(8,35,31,.94);backdrop-filter:blur(12px);border-radius:24px;display:flex;justify-content:space-around;padding:10px 6px;z-index:50;box-shadow:0 18px 40px rgba(8,35,31,.35)}
+#tabbar button{background:none;box-shadow:none;color:#9fc6ba;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:20px;padding:4px 14px;border-radius:16px}
+#tabbar button span{font-size:11px;font-weight:700}
+#tabbar button.on{color:#fff;background:rgba(201,162,39,.22)}
+body{padding-bottom:110px}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:30px}
 @media(prefers-color-scheme:dark){:root{--ink:#e9f3ef;--mut:#9db4ac;--card:#14241f;--line:#243a33}body{background:#0a1512}li{background:#1a2c26}input,select{background:#10201b;color:var(--ink)}button.ghost{background:#223830;color:var(--ink)}}
 </style>
@@ -46,18 +51,18 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px}
 <input id="password" name="password" type="password" placeholder="contraseña" autocomplete="current-password">
 <div class="row" id="loginBtns"><button type="submit">Entrar</button>
 <button type="button" class="ghost" onclick="signUp()">Crear cuenta</button></div></form><div class="row" id="logoutRow" style="display:none"><button class="ghost" onclick="signOut()">Cerrar sesión</button></div></div>
-<div id="private" style="display:none"><h2>Esperan tu OK</h2><div id="decisions"></div>
-<h2>Módulos</h2>
+<div id="private" style="display:none"><section data-tab="inicio"><h2>Esperan tu OK</h2><div id="decisions"></div>
+</section><section data-tab="coach" style="display:none"><h2>Coach Borja</h2><div class="card" style="padding:0;overflow:hidden"><iframe src="coach.html" style="width:100%;height:72vh;border:0"></iframe></div></section><section data-tab="agentes" style="display:none"><h2>Módulos</h2>
 <div class="card"><strong>Coach Borja</strong><p class="mut">Tu app de entreno, dieta, peso y golf, integrada en Mi Caddie.</p>
 <div class="row"><a href="coach.html"><button>Abrir Coach Borja</button></a></div></div>
 <h2>Carpetas y agentes</h2><div class="grid" id="folders"></div>
-<h2>Añadir tarea</h2>
+</section><section data-tab="chat" style="display:none"><h2>Hablar con Bob</h2><div class="card"><p class="mut">Escríbeme aquí y queda guardado en tu Supabase para que lo lea. Para respuesta inmediata, WhatsApp sigue siendo el canal rápido.</p><input id="bobMsg" placeholder="Mensaje para Bob…"><button onclick="msgBob()">Enviar a Bob</button><ul id="bobMsgs"></ul></div></section><section data-tab="agentes2" style="display:none"><h2>Añadir tarea</h2>
 <div class="card">
 <select id="newFolder"></select>
 <input id="newTask" placeholder="Nueva tarea…">
 <button onclick="addTask()">Añadir</button>
 </div>
-</div></main>
+</section></div></main><nav id="tabbar" style="display:none"><button onclick="tab('inicio',this)" class="on">🏠<span>Inicio</span></button><button onclick="tab('agentes',this)">🤖<span>Agentes</span></button><button onclick="tab('coach',this)">💪<span>Coach</span></button><button onclick="tab('chat',this)">💬<span>Bob</span></button></nav>
 <footer>Mi Caddie · Tu app, tu GitHub, tus datos en tu Supabase</footer>
 <script src="config.js"></script>
 <script>
@@ -80,7 +85,10 @@ function toggle(fi,ti){state.folders[fi].tasks.splice(ti,1);save()}
 function addTask(){const v=document.getElementById("newTask").value.trim();if(!v)return;
 state.folders[document.getElementById("newFolder").value].tasks.push(v);
 document.getElementById("newTask").value="";save()}
-render();
+function tab(n,btn){document.querySelectorAll("[data-tab]").forEach(x=>x.style.display=(x.dataset.tab===n||(n==="agentes"&&x.dataset.tab==="agentes2"))?"block":"none");document.querySelectorAll("#tabbar button").forEach(b=>b.classList.remove("on"));btn.classList.add("on");window.scrollTo(0,0)}
+function msgBob(){const v=document.getElementById("bobMsg").value.trim();if(!v)return;state.msgs=state.msgs||[];state.msgs.unshift({t:v,at:new Date().toISOString()});document.getElementById("bobMsg").value="";save();renderMsgs()}
+function renderMsgs(){const el=document.getElementById("bobMsgs");if(el)el.innerHTML=(state.msgs||[]).map(m=>`<li>${m.t}<div class="mut">${new Date(m.at).toLocaleString("es-ES")}</div></li>`).join("")}
+render();renderMsgs();
 
 document.getElementById("loginForm").addEventListener("submit",e=>{e.preventDefault();signIn()});
 const SB=window.CADDIE_CONFIG; let session=JSON.parse(localStorage.getItem("caddieSession")||"null");
@@ -89,11 +97,11 @@ async function signUp(){try{const j=await sbAuth("signup",{email:email.value,pas
 async function signIn(){try{session=await sbAuth("token?grant_type=password",{email:email.value,password:password.value});localStorage.setItem("caddieSession",JSON.stringify(session));pull()}catch(e){syncStatus.textContent=e.message}}
 async function pull(){if(!session)return;try{const r=await fetch(SB.supabaseUrl+"/rest/v1/app_state?select=data",{headers:{apikey:SB.supabaseKey,Authorization:"Bearer "+session.access_token}});const rows=await r.json();
 if(rows.length&&rows[0].data&&rows[0].data.folders){state=rows[0].data;localStorage.setItem("panelBorja",JSON.stringify(state));render()}
-document.getElementById("private").style.display="block";document.getElementById("loginForm").style.display="none";document.getElementById("logoutRow").style.display="flex";syncStatus.textContent="Sincronizado ✓ "+new Date().toLocaleTimeString("es-ES");push()}catch(e){syncStatus.textContent="Sin sincronizar: "+e.message}}
+document.getElementById("private").style.display="block";document.getElementById("tabbar").style.display="flex";renderMsgs();document.getElementById("loginForm").style.display="none";document.getElementById("logoutRow").style.display="flex";syncStatus.textContent="Sincronizado ✓ "+new Date().toLocaleTimeString("es-ES");push()}catch(e){syncStatus.textContent="Sin sincronizar: "+e.message}}
 let pushTimer;function push(){if(!session)return;clearTimeout(pushTimer);pushTimer=setTimeout(async()=>{
 const uid=JSON.parse(atob(session.access_token.split(".")[1])).sub;
 await fetch(SB.supabaseUrl+"/rest/v1/app_state",{method:"POST",headers:{apikey:SB.supabaseKey,Authorization:"Bearer "+session.access_token,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates"},body:JSON.stringify({user_id:uid,data:state,updated_at:new Date().toISOString()})});
-document.getElementById("private").style.display="block";document.getElementById("loginForm").style.display="none";document.getElementById("logoutRow").style.display="flex";syncStatus.textContent="Sincronizado ✓ "+new Date().toLocaleTimeString("es-ES")},600)}
+document.getElementById("private").style.display="block";document.getElementById("tabbar").style.display="flex";renderMsgs();document.getElementById("loginForm").style.display="none";document.getElementById("logoutRow").style.display="flex";syncStatus.textContent="Sincronizado ✓ "+new Date().toLocaleTimeString("es-ES")},600)}
 function signOut(){localStorage.removeItem("caddieSession");location.reload()}
 const _save=save; save=function(){_save();push()};
 if(session)pull();
