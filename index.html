@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2e2b">
+<title>Mi Caddie</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#14201e;--mut:#5c6b68;--acc:#0f766e;--acc2:#0f2e2b;--warn:#b45309;--line:#e2e8e6}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc2);color:#fff;padding:20px 16px 14px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#bfe3dd;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:14px}
+h2{font-size:17px;margin:20px 4px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.decision{border-left:5px solid var(--warn)}
+.tag{display:inline-block;background:#e6f4f1;color:var(--acc);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
+.mut{color:var(--mut);font-size:14px}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:15px;cursor:pointer}
+button.ghost{background:#eef2f1;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.folder h3{margin:0 0 4px;font-size:16px}
+ul{margin:8px 0 0;padding-left:18px}li{margin:4px 0}
+.done{text-decoration:line-through;color:var(--mut)}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin:4px 0 8px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<header><h1>Mi Caddie</h1><p>Bob, director de operaciones · Nada se mueve sin tu OK</p></header>
+<main>
+<div class="card" id="loginCard">
+<strong>Sincronización iPhone · iPad</strong>
+<p class="mut" id="syncStatus">Inicia sesión con tu correo para sincronizar. Primera vez: crea la cuenta con el botón de abajo.</p>
+<input id="email" type="email" placeholder="tu correo" autocomplete="email">
+<input id="password" type="password" placeholder="contraseña" autocomplete="current-password">
+<div class="row"><button onclick="signIn()">Entrar</button>
+<button class="ghost" onclick="signUp()">Crear cuenta</button></div></div>
+<h2>Esperan tu OK</h2><div id="decisions"></div>
+<h2>Módulos</h2>
+<div class="card"><strong>Coach Borja</strong><p class="mut">Tu app de entreno, dieta, peso y golf, integrada en Mi Caddie.</p>
+<div class="row"><a href="coach.html"><button>Abrir Coach Borja</button></a></div></div>
+<h2>Carpetas y agentes</h2><div class="grid" id="folders"></div>
+<h2>Añadir tarea</h2>
+<div class="card">
+<select id="newFolder"></select>
+<input id="newTask" placeholder="Nueva tarea…">
+<button onclick="addTask()">Añadir</button>
+</div>
+</main>
+<footer>Versión 1 · Datos guardados en tu móvil · Código tuyo, en tu GitHub cuando quieras</footer>
+<script src="config.js"></script>
+<script>
+const seed={
+decisions:[
+{t:"Enviar consulta a ORDUNTE por Negurigane",d:"Texto preparado y sin enviar. Pregunta por segregación registral de las 3 viviendas, uso de las plantas «Local», superficies y estado."},
+{t:"Visitas Romo 495.000 € y Plentzia 539.000 €",d:"Encajan con pegas tras auditoría de fotos. ¿Preparo visita a alguna?"},
+{t:"Ourense 2027: voto del grupo",d:"Llegada 28 o 29 de abril y alojamiento. Doniz descartado por cutre; dúplex cristaleras candidato."},
+{t:"Citas médicas IMQ",d:"Cardiología en Bilbao y sueño/CPAP: ¿Vitoria con el Dr. Egea o buscar en Bizkaia?"},
+{t:"Vídeo Nochevieja 2026",d:"Falta compartir el álbum iCloud y elegir música."}],
+folders:[
+{n:"Viviendas",a:"Agente diario 09:15",s:"Proyecto familiar ~500 m² en Getxo, tu casa ≤650.000 € con reforma incluida, y chollos/inversión con terrenos en alrededores y Cantabria. Auditoría foto a foto obligatoria.",tasks:["Auditar Plentzia 425.000 € y Costa Vasca 600.000 €","Vigilar bajadas con auditoría, no solo precio"]},
+{n:"Coche eléctrico",a:"Agente lun/jue",s:"Entrega del Q4 en febrero 2027. Finalistas: XPENG G6 Long Range si SUV, Tesla Model 3 Long Range en cabeza fría. Plan Auto+ en lista de espera, no garantizado.",tasks:["Decidir SUV o berlina","Vigilar ofertas y TAE promocionales"]},
+{n:"Golf",a:"Agente lun/jue + rastreos",s:"Campeonato de España 4ª Categoría, 30 abr–2 may 2027 en Ourense: aviso cuando abra la inscripción. Viaje Canarias julio 2027 con 5 personas. Garmin R10 de segunda mano lun/mié/vie.",tasks:["Cerrar alojamiento Canarias: villa 5 dormitorios o resort con desayuno","Voto del grupo Ourense"]},
+{n:"Salud y sueño",a:"Análisis profundo Whoop",s:"Recovery, HRV, SpO2 y fragmentación contra tus medias, nunca lectura superficial. CPAP por revisar tras perder casi 11 kg.",tasks:["Enviar informes a mi médico de Iberdrola","Solicitar volante para neumólogo"]},
+{n:"Supermercado",a:"Piloto de aprendizaje",s:"Comparar todos los supermercados que sirven en Getxo por precio unitario, ofertas, envío y mínimo. Carrito preparado para tu OK, nunca pedido sin aprobación.",tasks:["Pasar lista habitual y supermercados actuales"]},
+{n:"Vídeo Nochevieja 2026",a:"Granado Productions",s:"Tu tradición, tu estilo, tu selección. Bob hace el trabajo pesado y tú revisas el primer corte.",tasks:["Compartir álbum 2026 por iCloud","Elegir música"]}]};
+let state=JSON.parse(localStorage.getItem("panelBorja")||"null")||seed;
+function save(){localStorage.setItem("panelBorja",JSON.stringify(state));render()}
+function render(){
+document.getElementById("decisions").innerHTML=state.decisions.length?state.decisions.map((x,i)=>
+`<div class="card decision"><strong>${x.t}</strong><p class="mut">${x.d}</p>
+<div class="row"><button onclick="decide(${i},'OK')">Dar OK</button>
+<button class="ghost" onclick="decide(${i},'descartado')">Descartar</button></div></div>`).join("")
+:'<div class="card mut">Nada esperando. Todo en orden.</div>';
+document.getElementById("folders").innerHTML=state.folders.map((f,fi)=>
+`<div class="card folder"><span class="tag">${f.a}</span><h3>${f.n}</h3><p class="mut">${f.s}</p>
+<ul>${f.tasks.map((t,ti)=>`<li><label><input type="checkbox" style="width:auto" onchange="toggle(${fi},${ti})"> ${t}</label></li>`).join("")}</ul></div>`).join("");
+document.getElementById("newFolder").innerHTML=state.folders.map((f,i)=>`<option value="${i}">${f.n}</option>`).join("");
+}
+function decide(i,v){state.decisions.splice(i,1);save()}
+function toggle(fi,ti){state.folders[fi].tasks.splice(ti,1);save()}
+function addTask(){const v=document.getElementById("newTask").value.trim();if(!v)return;
+state.folders[document.getElementById("newFolder").value].tasks.push(v);
+document.getElementById("newTask").value="";save()}
+render();
+
+const SB=window.CADDIE_CONFIG; let session=JSON.parse(localStorage.getItem("caddieSession")||"null");
+async function sbAuth(path,body){const r=await fetch(SB.supabaseUrl+"/auth/v1/"+path,{method:"POST",headers:{apikey:SB.supabaseKey,"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.msg||j.message||"Error");return j}
+async function signUp(){try{const j=await sbAuth("signup",{email:email.value,password:password.value});syncStatus.textContent="Cuenta creada. Revisa tu correo si te pide confirmar, y luego entra.";if(j.access_token){session=j;localStorage.setItem("caddieSession",JSON.stringify(j));pull()}}catch(e){syncStatus.textContent=e.message}}
+async function signIn(){try{session=await sbAuth("token?grant_type=password",{email:email.value,password:password.value});localStorage.setItem("caddieSession",JSON.stringify(session));pull()}catch(e){syncStatus.textContent=e.message}}
+async function pull(){if(!session)return;try{const r=await fetch(SB.supabaseUrl+"/rest/v1/app_state?select=data",{headers:{apikey:SB.supabaseKey,Authorization:"Bearer "+session.access_token}});const rows=await r.json();
+if(rows.length&&rows[0].data&&rows[0].data.folders){state=rows[0].data;localStorage.setItem("panelBorja",JSON.stringify(state));render()}
+syncStatus.textContent="Sincronizado ✓ "+new Date().toLocaleTimeString("es-ES");push()}catch(e){syncStatus.textContent="Sin sincronizar: "+e.message}}
+let pushTimer;function push(){if(!session)return;clearTimeout(pushTimer);pushTimer=setTimeout(async()=>{
+const uid=JSON.parse(atob(session.access_token.split(".")[1])).sub;
+await fetch(SB.supabaseUrl+"/rest/v1/app_state",{method:"POST",headers:{apikey:SB.supabaseKey,Authorization:"Bearer "+session.access_token,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates"},body:JSON.stringify({user_id:uid,data:state,updated_at:new Date().toISOString()})});
+syncStatus.textContent="Sincronizado ✓ "+new Date().toLocaleTimeString("es-ES")},600)}
+const _save=save; save=function(){_save();push()};
+if(session)pull();
+
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>

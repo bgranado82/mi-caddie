@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Coach Borja"/>
+<meta name="theme-color" content="#080d14"/>
+<title>Coach Borja</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#FBF6EF;--text:#16343A;--fg:#0B2E33;--ink:11,46,51;--acc:229,84,31;--lime:#E5541F;--on-accent:#ffffff;
+--muted:rgba(11,46,51,.55);--muted2:rgba(11,46,51,.72);--bg2:#ffffff;--bg3:rgba(11,46,51,.05);--border:rgba(11,46,51,.10);--border2:rgba(11,46,51,.07);
+--lime-dim:rgba(229,84,31,.10);--lime-border:rgba(229,84,31,.30);--orange:#D9731F;--orange-dim:rgba(217,115,31,.12);--blue:#0E6B75;--blue-dim:rgba(14,107,117,.10);
+--purple:#6B4FD3;--purple-dim:rgba(107,79,211,.10);--red:#D9423A;--glass:#ffffff;--glass-border:rgba(11,46,51,.08);
+--shadow:0 1px 2px rgba(11,46,51,.05),0 12px 28px -14px rgba(11,46,51,.25)}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--text);}
+body{background:linear-gradient(135deg,var(--on-accent) 0%,#0d1b3e 40%,#0a1628 70%,#0f0a1e 100%);background-attachment:fixed;}
+#login-screen{
+display:flex;align-items:center;justify-content:center;
+min-height:100dvh;padding:20px;
+}
+.login-box{
+background:rgba(var(--ink),0.06);border:1px solid rgba(var(--ink),0.12);
+border-radius:24px;padding:40px 32px;width:100%;max-width:360px;
+backdrop-filter:blur(20px);text-align:center;
+}
+.login-logo{font-size:48px;margin-bottom:16px;}
+.login-title{font-size:22px;font-weight:900;color:var(--fg);margin-bottom:6px;}
+.login-sub{font-size:13px;color:rgba(var(--ink),0.4);margin-bottom:28px;}
+.login-input{
+width:100%;background:rgba(var(--ink),0.08);border:1px solid rgba(var(--ink),0.15);
+border-radius:14px;padding:14px 16px;color:var(--fg);font-size:16px;
+font-family:inherit;outline:none;text-align:center;letter-spacing:2px;
+margin-bottom:12px;transition:border-color .2s;
+}
+.login-input:focus{border-color:var(--lime);}
+.login-btn{
+width:100%;background:var(--lime);border:none;border-radius:14px;
+padding:14px;color:var(--on-accent);font-size:15px;font-weight:800;
+cursor:pointer;font-family:inherit;transition:opacity .15s;
+}
+.login-btn:hover{opacity:0.9;}
+.login-error{color:var(--red);font-size:12px;margin-top:8px;display:none;}
+::-webkit-scrollbar{width:2px;}
+::-webkit-scrollbar-thumb{background:rgba(var(--ink),0.15);border-radius:4px;}
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;}
+input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1);opacity:0.5;}
+#app{display:flex;flex-direction:column;min-height:100dvh;max-width:430px;margin:0 auto;}
+@media(min-width:768px){
+#app{
+max-width:100%;flex-direction:row;
+min-height:100dvh;
+}
+#sidebar{
+width:260px;flex-shrink:0;
+background:rgba(var(--ink),0.04);
+border-right:1px solid rgba(var(--ink),0.08);
+display:flex;flex-direction:column;
+padding:24px 16px;
+position:sticky;top:0;height:100dvh;overflow-y:auto;
+}
+#main-area{flex:1;display:flex;flex-direction:column;min-width:0;max-width:680px;}
+#header{padding:24px 24px 0;}
+#tabs{display:none;}
+#content{padding:20px 24px 40px;}
+.sidebar-nav{display:flex;flex-direction:column;gap:4px;margin-top:20px;}
+.sidebar-btn{
+display:flex;align-items:center;gap:10px;padding:10px 14px;
+border-radius:12px;border:none;background:transparent;
+color:rgba(var(--ink),0.5);font-size:13px;font-weight:500;
+cursor:pointer;font-family:inherit;text-align:left;width:100%;
+transition:all .15s;
+}
+.sidebar-btn:hover{background:rgba(var(--ink),0.06);color:var(--fg);}
+.sidebar-btn.active{background:rgba(var(--acc),0.1);color:var(--lime);font-weight:700;}
+.sidebar-btn .sb-icon{font-size:16px;width:20px;text-align:center;}
+.sidebar-logo{font-size:13px;font-weight:800;color:var(--fg);letter-spacing:0.05em;padding:0 4px;}
+.sidebar-tagline{font-size:11px;color:rgba(var(--ink),0.3);padding:0 4px;margin-top:2px;}
+.sidebar-weight{
+margin-top:auto;padding:14px;background:rgba(var(--ink),0.05);
+border:1px solid rgba(var(--ink),0.08);border-radius:14px;
+}
+.sw-label{font-size:10px;color:rgba(var(--ink),0.35);margin-bottom:4px;}
+.sw-val{font-size:28px;font-weight:900;color:var(--fg);letter-spacing:-1px;}
+.sw-lost{font-size:11px;color:var(--lime);margin-top:2px;}
+.sw-goal{font-size:10px;color:rgba(var(--ink),0.3);margin-top:2px;}
+#chat-input-bar{max-width:680px;left:260px;transform:none;}
+}
+@media(max-width:767px){
+#sidebar{display:none;}
+#main-area{display:contents;}
+}
+#header{
+padding:20px 18px 0;
+flex-shrink:0;
+}
+.hdr-eyebrow{
+display:flex;justify-content:space-between;align-items:center;
+margin-bottom:18px;
+}
+.hdr-name{font-size:13px;font-weight:700;color:rgba(var(--ink),0.9);letter-spacing:0.04em;text-transform:uppercase;}
+.hdr-date{font-size:12px;color:var(--muted);font-weight:400;}
+.hdr-hero{
+background:linear-gradient(135deg,rgba(79,172,254,0.12) 0%,rgba(var(--acc),0.05) 100%);
+border:1px solid var(--glass-border);
+border-radius:24px;
+padding:20px;
+margin-bottom:0;
+position:relative;
+overflow:hidden;
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
+}
+.hdr-hero::before{
+content:"";position:absolute;top:-60px;right:-60px;
+width:200px;height:200px;
+background:radial-gradient(circle,rgba(79,172,254,0.15) 0%,transparent 70%);
+pointer-events:none;
+}
+.hdr-hero::after{
+content:"";position:absolute;bottom:-40px;left:-40px;
+width:150px;height:150px;
+background:radial-gradient(circle,rgba(var(--acc),0.08) 0%,transparent 70%);
+pointer-events:none;
+}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-start;}
+.hero-left{}
+.hero-label{font-size:11px;font-weight:500;color:var(--muted);margin-bottom:4px;text-transform:none;letter-spacing:0;}
+.hero-weight{font-size:52px;font-weight:900;color:var(--text);line-height:1;letter-spacing:-2px;}
+.hero-unit{font-size:16px;font-weight:500;color:var(--muted2);margin-left:2px;}
+.hero-lost{
+display:inline-flex;align-items:center;gap:4px;
+background:var(--lime-dim);border:1px solid var(--lime-border);
+border-radius:99px;padding:3px 10px;
+font-size:12px;font-weight:700;color:var(--lime);
+margin-top:6px;
+}
+.hero-right{text-align:right;}
+.hero-today-label{font-size:11px;color:var(--muted);margin-bottom:4px;}
+.hero-today-val{font-size:13px;font-weight:700;color:var(--text);}
+.hero-today-hora{font-size:11px;color:var(--orange);font-weight:600;margin-top:2px;}
+.hero-progress{margin-top:14px;}
+.hero-progress-row{display:flex;justify-content:space-between;margin-bottom:5px;}
+.hero-progress-label{font-size:11px;color:var(--muted);}
+.hero-progress-count{font-size:11px;font-weight:700;color:var(--lime);}
+.progress-bar{height:3px;background:var(--border2);border-radius:99px;overflow:hidden;}
+.progress-bar-fill{height:100%;border-radius:99px;transition:width .4s cubic-bezier(.4,0,.2,1);}
+#tabs{
+display:flex;padding:12px 18px 0;gap:0;
+flex-shrink:0;
+border-bottom:1px solid rgba(var(--ink),0.08);
+margin-top:16px;
+}
+.tab-btn{
+flex:1;padding:9px 2px 11px;
+background:none;border:none;border-bottom:2px solid transparent;
+color:rgba(var(--ink),0.35);font-size:10px;font-weight:500;cursor:pointer;
+font-family:inherit;transition:color .2s,border-color .2s;
+letter-spacing:0.01em;
+}
+.tab-btn.active{border-bottom-color:var(--lime);color:var(--lime);font-weight:800;}
+#content{flex:1;overflow-y:auto;padding:18px 18px 110px;background:transparent;}
+.slabel{
+font-size:11px;font-weight:800;color:rgba(var(--ink),0.5);
+margin-bottom:10px;margin-top:4px;display:block;
+letter-spacing:0.1em;text-transform:uppercase;
+}
+.entreno-card{
+background:var(--glass);border:1px solid var(--glass-border);
+border-radius:20px;padding:18px;margin-bottom:10px;
+position:relative;overflow:hidden;
+backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.entreno-card.tipo-funcional{border-color:rgba(179,136,255,0.35);background:linear-gradient(135deg,rgba(179,136,255,0.1) 0%,rgba(var(--ink),0.03) 100%);}
+.entreno-card.tipo-cardio{border-color:rgba(79,172,254,0.35);background:linear-gradient(135deg,rgba(79,172,254,0.1) 0%,rgba(var(--ink),0.03) 100%);}
+.entreno-card.tipo-golf{border-color:rgba(var(--acc),0.35);background:linear-gradient(135deg,rgba(var(--acc),0.08) 0%,rgba(var(--ink),0.03) 100%);}
+.entreno-card.tipo-descanso{border-color:var(--glass-border);background:var(--glass);}
+.ec-top{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;}
+.ec-emoji{font-size:28px;line-height:1;}
+.ec-info{}
+.ec-title{font-size:16px;font-weight:800;color:var(--text);margin-bottom:3px;}
+.ec-meta{display:flex;gap:8px;align-items:center;}
+.ec-dur{font-size:11px;color:var(--muted2);}
+.ec-kcal{font-size:11px;color:var(--orange);font-weight:600;}
+.ec-hora{font-size:11px;color:var(--orange);font-weight:700;background:var(--orange-dim);padding:1px 7px;border-radius:99px;}
+.ec-golf{
+font-size:11px;color:var(--lime);
+background:var(--lime-dim);border-left:2px solid var(--lime);
+padding:7px 10px;border-radius:0 8px 8px 0;
+margin-bottom:10px;line-height:1.55;
+}
+.ec-desc{font-size:12.5px;color:var(--muted2);line-height:1.65;margin-bottom:8px;}
+.ec-tip{
+font-size:11.5px;color:var(--orange);
+background:var(--orange-dim);
+padding:8px 10px;border-radius:8px;
+line-height:1.55;
+}
+.menu-card{
+background:var(--glass);border:1px solid var(--glass-border);
+border-radius:20px;overflow:hidden;margin-bottom:10px;
+backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.meal-row{padding:12px 16px;border-bottom:1px solid rgba(var(--ink),0.06);}
+.meal-row:last-child{border-bottom:none;}
+.meal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.meal-name{font-size:10px;font-weight:600;color:var(--muted2);letter-spacing:0.03em;}
+.meal-kcal{font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;}
+.meal-kcal.blue{background:var(--blue-dim);color:var(--blue);}
+.meal-kcal.purple{background:var(--purple-dim);color:var(--purple);}
+.meal-kcal.orange{background:var(--orange-dim);color:var(--orange);}
+.meal-text{font-size:12px;color:var(--muted2);line-height:1.6;}
+.menu-total{
+display:flex;justify-content:space-between;align-items:center;
+padding:12px 14px;background:var(--lime-dim);
+}
+.mt-label{font-size:12px;font-weight:600;color:var(--lime);}
+.mt-val{font-size:18px;font-weight:900;color:var(--lime);}
+.goal-list{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.goal-row{
+display:flex;align-items:center;gap:12px;
+padding:13px 16px;background:var(--glass);
+border:1px solid var(--glass-border);border-radius:16px;
+cursor:pointer;transition:all .2s;
+backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.goal-row.done{background:rgba(var(--acc),0.08);border-color:rgba(var(--acc),0.3);}
+.goal-check{
+width:22px;height:22px;border-radius:7px;
+border:2px solid rgba(var(--ink),0.2);background:transparent;
+display:flex;align-items:center;justify-content:center;
+flex-shrink:0;transition:all .2s;font-size:13px;font-weight:900;color:transparent;
+}
+.goal-row.done .goal-check{background:var(--lime);border-color:var(--lime);color:var(--on-accent);}
+.goal-emoji{font-size:15px;}
+.goal-text{font-size:13px;color:var(--text);transition:color .15s;}
+.goal-row.done .goal-text{color:var(--muted);text-decoration:line-through;}
+.weight-section{
+background:var(--glass);border:1px solid var(--glass-border);
+border-radius:20px;padding:18px;margin-bottom:10px;
+backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.ws-label{font-size:11px;color:var(--muted);margin-bottom:10px;}
+.ws-row{display:flex;align-items:baseline;gap:6px;}
+.ws-input{
+background:transparent;border:none;border-bottom:2px solid var(--border2);
+color:var(--text);font-size:36px;font-weight:900;width:130px;
+outline:none;font-family:inherit;padding-bottom:2px;letter-spacing:-1px;
+transition:border-color .2s;
+}
+.ws-input:focus{border-bottom-color:var(--lime);}
+.ws-unit{font-size:16px;color:var(--muted);font-weight:500;}
+.ws-lost{
+font-size:12px;font-weight:700;color:var(--lime);
+background:var(--lime-dim);padding:2px 8px;border-radius:99px;margin-left:6px;
+}
+.ws-goal{font-size:11px;color:var(--muted);margin-top:8px;}
+.day-selector{display:flex;gap:4px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px;}
+.day-selector::-webkit-scrollbar{display:none;}
+.day-btn{
+flex-shrink:0;padding:5px 11px;border-radius:99px;
+border:1px solid var(--border);background:transparent;
+color:var(--muted);font-size:11px;cursor:pointer;font-family:inherit;
+transition:all .15s;white-space:nowrap;
+}
+.day-btn.active{background:var(--lime-dim);border-color:var(--lime-border);color:var(--lime);font-weight:700;}
+.semana-item{
+background:var(--glass);border:1px solid var(--glass-border);
+border-radius:18px;padding:14px 16px;margin-bottom:8px;
+cursor:pointer;transition:all .2s;
+backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.semana-item.today{border-color:var(--lime-border);background:rgba(var(--acc),0.07);}
+.semana-top{display:flex;justify-content:space-between;align-items:center;}
+.semana-left{display:flex;gap:10px;align-items:center;}
+.semana-emoji{font-size:18px;}
+.semana-day{font-size:12px;font-weight:700;color:var(--text);}
+.semana-titulo{font-size:11px;color:var(--muted2);margin-top:1px;}
+.semana-right{display:flex;gap:6px;align-items:center;}
+.semana-hoy{font-size:9px;background:var(--lime);color:#080d14;border-radius:99px;padding:1px 6px;font-weight:800;}
+.semana-hora{font-size:10px;color:var(--orange);font-weight:700;background:var(--orange-dim);padding:1px 7px;border-radius:99px;}
+.semana-toggle{font-size:11px;color:var(--muted);}
+.semana-body{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
+.info-box{
+background:var(--glass);border:1px solid var(--glass-border);
+border-radius:18px;padding:16px;margin-bottom:10px;
+backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.info-box.lime{border-color:var(--lime-border);background:rgba(var(--acc),0.07);}
+.info-box.orange{border-color:rgba(255,140,66,0.25);background:rgba(255,140,66,0.07);}
+.info-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.info-body{font-size:12px;color:var(--muted2);line-height:1.7;}
+.info-body strong{color:var(--text);font-weight:600;}
+.bar-chart{display:flex;align-items:flex-end;gap:5px;height:64px;padding:0 2px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.bar-num{font-size:8px;color:var(--muted);}
+.bar-track{width:100%;max-width:26px;background:var(--bg3);border-radius:4px;height:44px;display:flex;align-items:flex-end;overflow:hidden;}
+.bar-fill{width:100%;border-radius:4px;transition:height .3s;}
+.bar-label{font-size:8px;color:var(--muted);}
+.weight-log{background:var(--glass);border:1px solid var(--glass-border);border-radius:18px;overflow:hidden;margin-bottom:10px;backdrop-filter:blur(10px);}
+.wl-row{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:1px solid rgba(var(--ink),0.06);}
+.wl-row:last-child{border-bottom:none;}
+.wl-date{font-size:11px;color:var(--muted2);}
+.wl-val{font-size:16px;font-weight:800;color:var(--text);}
+.wl-diff{font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;}
+.wl-diff.down{color:var(--lime);background:var(--lime-dim);}
+.wl-diff.up{color:var(--red);background:rgba(239,68,68,0.1);}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.stat-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:18px;padding:16px;text-align:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+.stat-emoji{font-size:20px;margin-bottom:4px;}
+.stat-num{font-size:26px;font-weight:900;color:var(--text);letter-spacing:-1px;}
+.stat-label{font-size:10px;color:var(--muted);margin-top:2px;}
+.summary-card{
+background:linear-gradient(135deg,rgba(var(--acc),0.1),rgba(var(--acc),0.03));
+border:1px solid var(--lime-border);border-radius:18px;
+padding:16px;margin-bottom:10px;
+backdrop-filter:blur(10px);
+}
+.summary-main{font-size:13px;font-weight:700;color:var(--lime);text-align:center;}
+.summary-sub{font-size:11px;color:var(--muted2);text-align:center;margin-top:3px;}
+.seg{display:flex;gap:6px;background:rgba(var(--ink),.06);border-radius:14px;padding:4px;margin-bottom:14px}
+.seg-btn{flex:1;border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:var(--muted2);padding:10px 8px;border-radius:11px;cursor:pointer}
+.seg-btn.active{background:var(--lime);color:var(--on-accent)}
+.rc-head{font-size:22px;font-weight:800;color:var(--fg);margin-bottom:4px}
+.rc-intro{font-size:13px;color:var(--muted2);line-height:1.5;margin-bottom:12px}
+.rc-search{width:100%;box-sizing:border-box;border:1px solid var(--border2);background:var(--glass);color:var(--fg);border-radius:14px;padding:12px 14px;font:inherit;font-size:15px;margin-bottom:10px;outline:none}
+.rc-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}
+.rc-chip{flex:none;border:1px solid var(--border2);background:var(--glass);color:var(--muted2);font:inherit;font-size:12px;font-weight:700;padding:8px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.rc-chip.active{background:var(--lime);border-color:var(--lime);color:var(--on-accent)}
+.rc{background:var(--glass);border:1px solid var(--border2);border-radius:18px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.rc-title{font-size:16px;font-weight:800;color:var(--fg);line-height:1.3}
+.rc-tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.rc-tag{font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;background:rgba(var(--ink),.07);color:var(--muted2)}
+.rc-tag.warn{background:rgba(var(--acc),.14);color:var(--lime)}
+.rc-sub{font-size:12px;color:var(--muted2);line-height:1.4}
+.rc-empty{text-align:center;color:var(--muted2);padding:30px 0;font-size:13px}
+.recipe-toggle{
+display:inline-flex;align-items:center;gap:5px;
+margin-top:8px;font-size:11px;font-weight:600;
+color:var(--lime);cursor:pointer;background:var(--lime-dim);
+border:1px solid var(--lime-border);border-radius:99px;
+padding:3px 10px;transition:opacity .15s;
+}
+.recipe-box{
+margin-top:10px;background:var(--bg3);border:1px solid var(--border2);
+border-radius:10px;padding:12px;display:none;
+}
+.recipe-box.open{display:block;}
+.recipe-title{font-size:11px;font-weight:700;color:var(--muted2);margin-bottom:8px;}
+.recipe-ing-row{
+display:flex;align-items:center;justify-content:space-between;
+padding:5px 0;border-bottom:1px solid var(--border);
+}
+.recipe-ing-row:last-child{border-bottom:none;}
+.recipe-ing-name{font-size:12px;color:var(--muted2);flex:1;}
+.recipe-ing-base{font-size:11px;color:var(--muted);width:55px;text-align:right;}
+.recipe-ing-result{font-size:13px;font-weight:700;color:var(--lime);width:70px;text-align:right;}
+.recipe-calc-row{
+display:flex;align-items:center;gap:8px;
+margin-top:10px;padding-top:10px;border-top:1px solid var(--border2);
+}
+.recipe-calc-label{font-size:11px;color:var(--muted2);}
+.recipe-ref-select{
+background:var(--bg2);border:1px solid var(--border2);border-radius:8px;
+color:var(--text);font-size:11px;padding:5px 8px;flex:1;
+font-family:inherit;outline:none;
+}
+.recipe-ref-input{
+background:var(--bg2);border:1px solid var(--border2);border-radius:8px;
+color:var(--lime);font-size:13px;font-weight:700;padding:5px 8px;width:80px;
+font-family:inherit;outline:none;text-align:right;
+}
+.recipe-ref-input:focus{border-color:var(--lime);}
+.recipe-portions{
+margin-top:8px;font-size:10px;color:var(--muted);text-align:center;
+}
+.informe-day-selector{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px;scrollbar-width:none;}
+.inf-pill{flex-shrink:0;padding:6px 12px;border-radius:99px;border:1px solid rgba(var(--ink),0.12);
+background:rgba(var(--ink),0.06);color:rgba(var(--ink),0.7);font-size:11px;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.inf-pill.active{background:var(--lime);border-color:var(--lime);color:var(--on-accent);font-weight:700;}
+.inf-pill.verde{border-color:rgba(var(--acc),0.4);color:var(--lime);}
+.inf-pill.amarillo{border-color:rgba(217,119,6,0.4);color:#d97706;}
+.inf-pill.rojo{border-color:rgba(255,107,107,0.4);color:var(--red);}
+.inf-field{background:rgba(var(--ink),0.05);border:1px solid rgba(var(--ink),0.1);
+border-radius:14px;padding:14px;margin-bottom:10px;backdrop-filter:blur(10px);}
+.inf-field-label{font-size:10px;font-weight:700;color:rgba(var(--ink),0.4);
+text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;display:block;}
+.inf-textarea{width:100%;background:transparent;border:none;color:var(--fg);
+font-size:15px;font-family:inherit;resize:none;outline:none;line-height:1.7;
+min-height:70px;}
+.inf-textarea::placeholder{color:rgba(var(--ink),0.25);}
+.inf-rating{display:flex;gap:8px;margin-top:4px;}
+.inf-star{font-size:22px;cursor:pointer;opacity:0.3;transition:opacity .15s;}
+.inf-star.active{opacity:1;}
+.inf-save-btn{width:100%;padding:12px;background:var(--lime);border:none;
+border-radius:14px;color:var(--on-accent);font-size:14px;font-weight:800;
+cursor:pointer;font-family:inherit;margin-bottom:14px;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:14px;}
+.cal-header{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;}
+.cal-hday{font-size:9px;color:rgba(var(--ink),0.35);text-align:center;font-weight:600;}
+.cal-day{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;
+align-items:center;justify-content:center;cursor:pointer;position:relative;
+border:1px solid rgba(var(--ink),0.06);background:rgba(var(--ink),0.03);}
+.cal-day.verde{background:rgba(var(--acc),0.15);border-color:rgba(var(--acc),0.3);}
+.cal-day.amarillo{background:rgba(217,119,6,0.12);border-color:rgba(217,119,6,0.25);}
+.cal-day.rojo{background:rgba(255,107,107,0.12);border-color:rgba(255,107,107,0.25);}
+.cal-day.today{box-shadow:0 0 0 1px rgba(var(--acc),0.3);}
+.cal-day.active{box-shadow:0 0 0 2px var(--lime);}
+.cal-day.futuro{opacity:0.2;cursor:default;}
+.cal-day-num{font-size:10px;font-weight:700;color:var(--fg);}
+.cal-day-dot{width:4px;height:4px;border-radius:50%;margin-top:1px;}
+.cal-day.verde .cal-day-dot{background:var(--lime);}
+.cal-day.amarillo .cal-day-dot{background:#d97706;}
+.cal-day.rojo .cal-day-dot{background:var(--red);}
+.semana-resumen{background:rgba(var(--ink),0.05);border:1px solid rgba(var(--ink),0.1);
+border-radius:16px;padding:14px;margin-bottom:10px;backdrop-filter:blur(10px);}
+.sr-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.sr-label{font-size:13px;font-weight:700;color:var(--fg);}
+.sr-pct{font-size:18px;font-weight:900;}
+.sr-bar{height:4px;background:rgba(var(--ink),0.1);border-radius:99px;overflow:hidden;margin-bottom:8px;}
+.sr-bar-fill{height:100%;border-radius:99px;}
+.sr-detail{font-size:11px;color:rgba(var(--ink),0.45);line-height:1.6;}
+#chat-content{display:flex;flex-direction:column;gap:10px;margin-bottom:10px;}
+.bubble{max-width:84%;padding:10px 14px;font-size:13px;line-height:1.65;}
+.bubble.user{
+background:var(--blue);color:var(--fg);
+border-radius:16px 16px 4px 16px;margin-left:auto;
+font-weight:500;
+}
+.bubble.assistant{
+background:var(--glass);color:var(--text);
+border:1px solid var(--glass-border);
+border-radius:16px 16px 16px 4px;
+backdrop-filter:blur(10px);
+}
+.suggestion{
+background:var(--bg2);border:1px solid var(--border);
+border-radius:10px;padding:10px 13px;margin-bottom:6px;
+font-size:12.5px;color:var(--muted2);cursor:pointer;
+transition:border-color .15s,color .15s;
+}
+.suggestion:hover{border-color:var(--blue);color:var(--text);}
+#chat-input-bar{
+position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+width:100%;max-width:430px;
+padding:10px 16px 14px;
+background:rgba(251,246,239,0.85);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+border-top:1px solid rgba(var(--ink),0.08);
+}
+.chat-row{display:flex;gap:8px;align-items:center;}
+#chat-input{
+flex:1;background:rgba(var(--ink),0.08);border:1px solid rgba(var(--ink),0.12);
+border-radius:14px;padding:10px 14px;
+color:var(--text);font-size:13.5px;outline:none;font-family:inherit;
+transition:border-color .2s;backdrop-filter:blur(10px);
+}
+#chat-input:focus{border-color:var(--blue);}
+#chat-send{
+background:var(--blue);border:none;border-radius:12px;
+width:40px;height:40px;color:var(--fg);font-size:16px;cursor:pointer;
+display:flex;align-items:center;justify-content:center;flex-shrink:0;
+transition:opacity .15s;
+}
+#chat-send:disabled{opacity:0.35;cursor:default;}
+.empty-state{text-align:center;color:var(--muted);font-size:12px;padding:24px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;}
+body{background:radial-gradient(900px 440px at 90% -8%,rgba(229,84,31,.16),transparent 60%),radial-gradient(760px 420px at -10% 8%,rgba(14,107,117,.14),transparent 55%),#FBF6EF;background-attachment:fixed}
+.entreno-card,.menu-card,.goal-row,.weight-section,.info-box,.semana-item,.stat-card,.weight-log,.summary-card,.inf-field,.semana-resumen,.login-box,.bubble.assistant{box-shadow:var(--shadow)}
+.hdr-hero{--ink:255,255,255;--fg:#fff;--lime:#FF9A6B;background:linear-gradient(135deg,#0B3F46 0%,#0E5A63 55%,#14808A 100%);border:none;color:#fff;box-shadow:0 18px 40px -18px rgba(11,63,70,.65)}
+.hdr-hero .hero-label,.hdr-hero .hero-today-label,.hdr-hero .hero-progress-label{color:rgba(255,255,255,.75)}.hdr-hero .hero-weight,.hdr-hero .hero-today-val{color:#fff}.hdr-hero .hero-unit{color:rgba(255,255,255,.85)}.hdr-hero .hero-today-hora{color:#FFB38F}.hdr-hero .hero-lost{background:rgba(255,255,255,.16);border-color:transparent;color:#FFD2BD}
+.meal-text{font-size:15px;line-height:1.6}.goal-text{font-size:15px;font-weight:600}.entreno-title{font-size:19px}
+.bubble.user,#chat-send{color:#fff}
+.goal-row.done{background:rgba(22,163,74,.08);border-color:rgba(22,163,74,.35)}
+.goal-row.done .goal-check{background:#16A34A;border-color:#16A34A;color:#fff}
+.cal-day.verde{background:rgba(22,163,74,.14);border-color:rgba(22,163,74,.35)}.cal-day.verde .cal-day-dot{background:#16A34A}.inf-pill.verde{border-color:rgba(22,163,74,.4);color:#16A34A}
+details>summary{cursor:pointer;font-weight:700;font-size:14px}
+@media(max-width:767px){
+#tabs{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:406px;margin:0 auto;z-index:50;padding:6px;gap:2px;border:none;border-radius:24px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);box-shadow:0 14px 34px -10px rgba(11,63,70,.4)}
+.tab-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;border:none;border-radius:18px;font-size:10px}
+.tab-btn .ti{font-size:20px;line-height:1}.tab-btn .tl{font-size:10px;font-weight:700}
+.tab-btn.active{background:var(--lime);color:#fff;border:none}
+#content{padding-bottom:130px}
+#chat-input-bar{bottom:calc(86px + env(safe-area-inset-bottom))}}
+@media(min-width:768px){#sidebar{background:#fff;border-right:1px solid var(--border)}.tab-btn .ti{display:none}}
+</style>
+</head>
+<body>
+<!-- LOGIN SCREEN -->
+<div id="login-screen" style="display:none">
+<div class="login-box">
+<div class="login-logo">💪</div>
+<div class="login-title">Coach Borja</div>
+<div class="login-sub">Introduce la contraseña para acceder</div>
+<input class="login-input" type="password" id="pwd-input" placeholder="••••••••"
+onkeydown="if(event.key==='Enter')checkPwd()"/>
+<button class="login-btn" onclick="checkPwd()">Entrar</button>
+<div class="login-error" id="pwd-error">Contraseña incorrecta</div>
+</div>
+</div>
+<div id="app" style="display:none">
+<!-- SIDEBAR (desktop only) -->
+<div id="sidebar">
+<div class="sidebar-logo">COACH BORJA</div>
+<div class="sidebar-tagline">Plan Emen4Sport · Sep 2026</div>
+<nav class="sidebar-nav">
+<button class="sidebar-btn active" onclick="showTab('hoy')" id="sb-hoy"><span class="sb-icon">📋</span>Hoy</button>
+<button class="sidebar-btn" onclick="showTab('menu')" id="sb-menu"><span class="sb-icon">🍽️</span>Menú</button>
+<button class="sidebar-btn" onclick="showTab('semana')" id="sb-semana"><span class="sb-icon">📅</span>Semana</button>
+<button class="sidebar-btn" onclick="showTab('informe')" id="sb-informe"><span class="sb-icon">📊</span>Informe</button>
+<button class="sidebar-btn" onclick="showTab('progreso')" id="sb-progreso"><span class="sb-icon">📈</span>Progreso</button>
+<button class="sidebar-btn" onclick="showTab('coach')" id="sb-coach"><span class="sb-icon">🤖</span>Coach IA</button>
+</nav>
+<div class="sidebar-weight" id="sidebar-weight">
+<div class="sw-label">PESO ACTUAL</div>
+<div class="sw-val" id="sw-val">—</div>
+<div class="sw-lost" id="sw-lost"></div>
+<div class="sw-goal">Inicio 92,1 kg · Objetivo 80 kg</div>
+</div>
+</div>
+<div id="main-area">
+<div id="header">
+<div class="hdr-eyebrow">
+<span class="hdr-name">Borja Granado</span>
+<span class="hdr-date" id="hdr-date"></span>
+</div>
+<div class="hdr-hero">
+<div class="hero-row">
+<div class="hero-left">
+<div class="hero-label">Peso actual</div>
+<div>
+<span class="hero-weight" id="hero-weight">—</span>
+<span class="hero-unit">kg</span>
+</div>
+<div id="hero-lost"></div>
+</div>
+<div class="hero-right">
+<div class="hero-today-label">Hoy</div>
+<div class="hero-today-val" id="hero-today-val"></div>
+<div class="hero-today-hora" id="hero-today-hora"></div>
+</div>
+</div>
+<div class="hero-progress">
+<div class="hero-progress-row">
+<span class="hero-progress-label">Metas del día</span>
+<span class="hero-progress-count" id="hero-count">0 / 4</span>
+<button id="sync-btn" onclick="forcSync()" style="
+background:rgba(var(--ink),0.1);border:1px solid rgba(var(--ink),0.2);
+border-radius:99px;padding:2px 10px;color:rgba(var(--ink),0.7);
+font-size:10px;cursor:pointer;font-family:inherit;margin-left:8px;">
+☁️ Sync
+</button>
+</div>
+<div class="progress-bar">
+<div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+</div>
+</div>
+</div>
+</div>
+<div id="tabs">
+<button class="tab-btn active" onclick="showTab('hoy')"><span class="ti">📋</span><span class="tl">Hoy</span></button>
+<button class="tab-btn" onclick="showTab('menu')"><span class="ti">🍽️</span><span class="tl">Menú</span></button>
+<button class="tab-btn" onclick="showTab('semana')"><span class="ti">📅</span><span class="tl">Semana</span></button>
+<button class="tab-btn" onclick="showTab('informe')"><span class="ti">📊</span><span class="tl">Informe</span></button>
+<button class="tab-btn" onclick="showTab('progreso')"><span class="ti">📈</span><span class="tl">Progreso</span></button>
+<button class="tab-btn" onclick="showTab('coach')"><span class="ti">🤖</span><span class="tl">Coach</span></button>
+</div>
+<div id="content"></div>
+</div>
+</div>
+<script>
+const PWD_HASH = 'Emen2026!';
+async function checkPwd(){
+var val=document.getElementById('pwd-input').value;
+if(val===PWD_HASH){
+localStorage.setItem('borja_auth','1');
+document.getElementById('login-screen').style.display='none';
+document.getElementById('app').style.display='flex';
+await loadStorage();
+renderContent();
+setTimeout(syncToCloud, 2000);
+} else {
+document.getElementById('pwd-error').style.display='block';
+document.getElementById('pwd-input').value='';
+document.getElementById('pwd-input').focus();
+}
+}
+async function initApp(){
+if(localStorage.getItem('borja_auth')==='1'){
+document.getElementById('login-screen').style.display='none';
+document.getElementById('app').style.display='flex';
+await loadStorage();
+renderContent();
+} else {
+document.getElementById('login-screen').style.display='flex';
+document.getElementById('app').style.display='none';
+setTimeout(function(){
+var inp=document.getElementById('pwd-input');
+if(inp)inp.focus();
+},100);
+}
+}
+function updateSidebar(){
+var tl=getTodayLog();
+if(tl.w){
+var swv=document.getElementById('sw-val');
+var swl=document.getElementById('sw-lost');
+if(swv)swv.textContent=tl.w+' kg';
+if(swl){var lost=Math.max(0,92.1-tl.w).toFixed(1);swl.textContent=lost>0?'↓ '+lost+' kg perdidos':'';}
+}
+var tabs=['hoy','menu','semana','informe','progreso','coach'];
+tabs.forEach(function(t){
+var el=document.getElementById('sb-'+t);
+if(el)el.classList.toggle('active',t===currentTab);
+});
+}
+async function forcSync(){
+var btn=document.getElementById('sync-btn');
+if(btn){btn.textContent='⏳ Sincronizando...';btn.disabled=true;}
+await syncToCloud();
+if(btn){btn.textContent='✅ Sincronizado';setTimeout(function(){btn.textContent='☁️ Sincronizar';btn.disabled=false;},2000);}
+}
+const SYSTEM_PROMPT=`Eres un entrenador personal, nutricionista y experto en golf. El usuario se llama Borja, pesa 83,3 kg (92,1 el 1-sept, 87,6 el 28-sept; objetivo 80 kg) y quiere perder peso y mejorar en golf. Su rutina: martes y jueves funcional en Emen4Sport a las 7:10h, viernes entrenamiento técnico de golf a las 17h, lunes y miércoles spinning, sábado o domingo ronda de golf. Sigue el plan nutricional general de Emen4Sport (septiembre, esquema general con opciones intercambiables) y su guía de snacks (crudités con hummus, yogur con fruta, palomitas caseras, huevo cocido, chocolate negro 10-15g con fruta). Habla en español, tono cercano y directo, sin tecnicismos, máximo 4 párrafos.`;
+const SEMANA_DATA=[
+{tipo:"cardio",emoji:"🚴",titulo:"Spinning",hora:"",dur:"45-50 min",kcalQ:420,golf:null,
+desc:"Clase de spinning a buen ritmo. Mantén la resistencia un escalón más alto que la semana pasada en los picos. No bajes cuando el cuerpo te lo pida — aguanta 30 segundos más.",
+tip:"Hidratación: bebe agua antes, durante y después."},
+{tipo:"funcional",emoji:"🏋️",titulo:"Funcional Emen4Sport",hora:"7:10h",dur:"~60 min",kcalQ:480,
+golf:"⛳ El funcional de Emen trabaja core, rotación y glúteos — exactamente lo que necesitas para el swing.",
+desc:"Entrena en Emen4Sport. Llega 5 minutos antes. Sigue al entrenador y trabaja la técnica por encima del peso.",
+tip:"Desayuna 1h antes. Si entrenas a las 7:10, desayuna a las 6:00-6:15h."},
+{tipo:"cardio",emoji:"🚴",titulo:"Spinning",hora:"",dur:"45-50 min",kcalQ:420,golf:null,
+desc:"Segundo spinning de la semana. Ritmo constante sin grandes bajones. Si tienes las piernas cargadas del martes, baja un punto la resistencia.",
+tip:"Es mejor hacerlo bien que machacarte."},
+{tipo:"funcional",emoji:"🏋️",titulo:"Funcional Emen4Sport",hora:"7:10h",dur:"~60 min",kcalQ:480,
+golf:"⛳ Segunda sesión. Los ejercicios de rotación de Emen se transfieren directamente al backswing y follow-through.",
+desc:"Segunda sesión funcional. El cuerpo ya está más caliente que el martes — puedes apretar un poco más.",
+tip:"Post entreno: toma el desayuno post-actividad de Emen en los 30-45 min siguientes."},
+{tipo:"golf",emoji:"⛳",titulo:"Entrenamiento de golf",hora:"17:00h",dur:"~90 min",kcalQ:320,
+golf:"⛳ Aplica aquí lo trabajado en Emen. El core y la rotación se notan directamente en la potencia del swing.",
+desc:"Entrenamiento técnico de golf. Presta atención a la rotación de cadera — es donde más mejora se nota.",
+tip:"Antes: merienda ligera. 10 min de rotaciones de tronco y estiramientos de cadera para activar."},
+{tipo:"cardio",emoji:"🏃",titulo:"Cardio libre — Golf / Andar / Trotar",hora:"",dur:"libre",kcalQ:380,
+golf:"⛳ Si hay golf, anda entre los hoyos sin buggy. Si no, andar o trotar suma igual — 7 km trotando son ~450 kcal.",
+desc:"Hoy el ejercicio es libre: ronda de golf andando, caminata larga o trote. Lo importante es moverse. Si el golf lo dejas para mañana, haz tu cardio hoy y descansa mañana después de la ronda.",
+tip:"7 km andando/trotando = ~400-500 kcal quemadas. Excelente trabajo."},
+{tipo:"golf",emoji:"⛳",titulo:"Golf — Ronda completa",hora:"",dur:"3-4h",kcalQ:380,
+golf:"⛳ Anda entre los hoyos sin buggy — 18 hoyos andando son 8-10 km de cardio.",
+desc:"Ronda de golf andando. Deja el buggy siempre que puedas — es cardio gratis y mejoras el juego. Aplica la rotación de cadera que trabajas en Emen.",
+tip:"Pésate mañana lunes en ayunas nada más levantarte."},
+];
+// Recetas con ingredientes desglosados para la calculadora de proporciones
+// ing: [{n: nombre, g: gramos por 1 ración}]
+const R=(n,i,p)=>({nombre:n,ing:i.map(x=>({n:x[0],g:x[1],u:x[2]||""})),pasos:p});
+const RECETAS={
+verdura:R("Verdura (salteada o en crema)",[["Pimiento rojo",50],["Pimiento verde",50],["Champiñón o seta",50],["Cebolla blanca",50,"(1/2 unidad pequeña)"],["Calabacín",50,"(4 rodajas)"],["Aceite de oliva",8,"(1 cucharada de postre)"]],["Pochar la cebolla y los pimientos en trozos con el aceite.","Añadir el calabacín y el champiñón y cocinar hasta que estén tiernos.","Servir salteada, o triturar con un poco de agua o caldo para hacer crema."]),
+alubias_sept:R("Alubias guisadas con patata y costilla (plan Sept)",[["Alubias",90],["Costilla de cerdo",150],["Patata",100,"(1 unidad pequeña)"],["Cebolla hervida",40,"(1/3 unidad pequeña)"],["Aceite de oliva",10,"(1 cucharada sopera)"]],["Poner las alubias a remojo la noche anterior.","Sofreír la cebolla picada, añadir la patata en trozos y rehogar.","Agregar las alubias, cubrir de agua y cocer 50 min a fuego suave.","Dorar la costilla en trozos y añadirla los últimos 10 min.","Reposar unos minutos y servir."]),
+parrillada:R("Parrillada de calabacín y berenjena",[["Calabacín",200,"(1 mediano)"],["Berenjena",270,"(1 unidad mediana)"],["Aceite de oliva",8,"(1 cucharada de postre)"]],["Cortar el calabacín y la berenjena en rodajas.","Añadir el aceite a la parrilla y asar las hortalizas a fuego vivo."]),
+tortilla_tomate_pepino:R("Tortilla francesa con tomate y pepino",[["Huevo de gallina",180,"(3 unidades M)"],["Tomate crudo",250,"(1 tomate grande)"],["Pepino",150,"(1 unidad mediana)"],["Aceite de oliva",10,"(1 cucharada sopera)"]],["Cuajar el huevo batido 3 min en sartén ligeramente engrasada, doblar y dar la vuelta.","Emplatar con una mini ensalada de tomate y pepino aliñada con aceite."]),
+arroz_zanahorias:R("Arroz con zanahorias",[["Arroz blanco crudo",100,"(1 vaso pequeño y 1/2 de 100 ml)"],["Zanahoria",100,"(1 unidad grande)"],["Aceite de oliva",8,"(1 cucharada de postre)"]],["Cocer el arroz con el doble de agua 15 min y dejar reposar 5 min con el fuego apagado.","Cortar la zanahoria a trocitos.","Mezclar todo y aliñar con el aceite. En el plan va con atún enlatado en agua."]),
+salmon_cuscus:R("Salmón con salteado de cuscús y calabacín",[["Salmón",220],["Cuscús seco",50,"(2 cucharadas soperas)"],["Ajo",5,"(1 diente)"],["Calabacín",150,"(1/2 mediano)"],["Aceite de oliva",10,"(1 cucharada sopera)"]],["Mezclar el cuscús con el aceite, regar con la misma cantidad de agua hirviendo, tapar y reposar 5 min.","Picar el ajo y trocear el calabacín en dados pequeños.","Saltear el ajo y el calabacín; cuando estén blandos, añadir el cuscús y mezclar.","Asar el lomo de salmón y colocarlo encima del salteado."]),
+garbanzos_guisantes:R("Ensalada de garbanzos con guisantes y almendras",[["Garbanzos cocidos",275,"(2/3 de tarro de 400 g)"],["Guisante enlatado",95],["Almendra sin cáscara",25,"(20 almendras)"],["Aceite de oliva",10,"(1 cucharada sopera)"]],["Escurrir los garbanzos, pasarlos por agua fría y ponerlos en una fuente.","Escurrir los guisantes y mezclarlos con los garbanzos (el plan añade tomate en dados, opcional).","Aliñar con aceite y añadir las almendras al final."]),
+ensalada_pasta:R("Ensalada de pasta con maíz",[["Espirales",60,"(1 vaso pequeño y 1/2)"],["Maíz dulce enlatado",45,"(1/4 lata pequeña)"],["Lechuga",40,"(2 hojas grandes)"],["Aceite de oliva",8,"(1 cucharada de postre)"]],["Cocer las espirales 10 min, escurrir y reservar.","Trocear la lechuga y mezclar con el maíz escurrido y la pasta.","Aliñar con aceite. En el plan va con atún enlatado."]),
+tortilla_pavo_rucula:R("Tortilla francesa y pavo con rúcula y cebolla",[["Huevo de gallina",180,"(3 unidades M)"],["Pechuga de pavo (fiambre)",80],["Rúcula",60],["Cebolla blanca",60,"(1/2 pequeña)"],["Aceite de oliva",10,"(1 cucharada sopera)"]],["Cuajar el huevo batido 3 min en sartén ligeramente engrasada, doblar y dar la vuelta.","Emplatar con el pavo y una mini ensalada de rúcula y cebolla aliñada con aceite."]),
+pollo_ensalada_patata:R("Pollo con ensalada sencilla de patata",[["Pollo pechuga solomillo",200],["Patata",350,"(1 unidad grande)"],["Pimiento rojo",50],["Cebolla o cebolleta",30,"(1 trozo pequeño)"],["Aceituna verde",30,"(10 unidades)"],["Aceite de oliva",10,"(1 cucharada sopera)"],["Vinagre",10,"(al gusto)"]],["Lavar la patata y cocer en agua hirviendo 20 minutos. Pelar, trocear en dados y dejar en un bol.","Trocear el pimiento rojo y la cebolleta en dados pequeños. Agregar al bol con las aceitunas.","Aliñar con aceite de oliva y vinagre. Mezclar bien.","Asar la pechuga de pollo en sartén caliente ligeramente engrasada.","Emplatar el pollo con la ensalada de patata de guarnición."]),
+hamburguesa_calabacin:R("Hamburguesa de ternera con calabacín",[["Hamburguesa de ternera 100%",200],["Calabacín",150,"(1/2 calabacín mediano)"],["Aceite de oliva",8,"(1 cucharada de postre)"]],["Asar a la plancha la hamburguesa de ternera.","En sartén caliente con el aceite, asar el calabacín cortado en rodajas.","Emplatar la hamburguesa con el calabacín asado."]),
+ensalada_garbanzos_pimientos:R("Ensalada de garbanzos con pimientos, maíz y nueces",[["Garbanzos cocidos",200,"(1/2 tarro de 400g)"],["Maíz dulce enlatado",60,"(1/2 lata pequeña)"],["Pimiento rojo",60,"(4 rodajas)"],["Pimiento verde",60,"(4 rodajas)"],["Nuez pelada",20,"(4 nueces)"],["Aceite de oliva",8,"(1 cucharada de postre)"]],["Escurrir los garbanzos en colador, pasar bajo agua fría y volcar en una fuente.","Picar los pimientos en cuadraditos, escurrir el maíz y echar todo a la fuente.","Revolver bien y agregar las nueces picadas en grueso.","Aliñar con aceite de oliva en hilo."]),
+ensalada_arroz:R("Ensalada de arroz",[["Arroz blanco crudo",100,"(1 vaso pequeño y 1/2 de 100ml)"],["Lechuga",40,"(2 hojas grandes)"],["Aceite de oliva",10,"(1 cucharada sopera)"]],["Cocer el arroz en un cazo con el doble de agua durante 15 minutos. Reposar 5 min con fuego apagado.","Lavar y trocear las hortalizas.","Mezclar el arroz con las hortalizas. Aliñar y servir."]),
+bacalao_verduras:R("Bacalao a la plancha con verduras",[["Bacalao fresco",300,"(1/4 unidad de 1,5kg)"],["Pimiento verde",180,"(1 unidad mediana)"],["Cebolla o cebolleta",150,"(1 cebolleta)"],["Calabacín",125],["Aceite de oliva",15],["Eneldo seco",5,"(al gusto)"]],["Cortar en juliana fina el pimiento, el calabacín y la cebolla.","Saltear a fuego vivo las verduras con el aceite hasta que la cebolla empiece a dorar.","Asar a la plancha el lomo de bacalao limpio de espinas.","Emplatar con las verduras en el fondo y el bacalao encima. Espolvorear con eneldo seco."]),
+crema_verduras:R("Crema de verduras",[["Cebolla hervida",50,"(1/2 unidad pequeña)"],["Judía verde",75,"(5 vainas)"],["Patata",75],["Puerro",30,"(5 rodajas)"],["Zanahoria",40,"(1 unidad pequeña)"],["Aceite de oliva",5,"(1 cucharada de postre)"]],["Cortar y picar la zanahoria, la cebolla y el puerro y rehogar en una cacerola.","Añadir la patata en trozos gruesos y las judías verdes troceadas. Cubrir con agua y cocer 20 minutos.","Escurrir y triturar con un poco del agua de cocción hasta obtener una crema fina. (El plan la hace con queso fresco batido: opcional.)"]),
+lomo_champinones:R("Lomo de cerdo con champiñones y calabacín",[["Lomo de cerdo",200,"(3 filetes)"],["Champiñón o seta",125,"(5 unidades medianas)"],["Calabacín",150,"(1/2 calabacín mediano)"],["Aceite de oliva",8,"(1 cucharada de postre)"]],["Asar las cortadas de lomo en la plancha caliente.","Saltear los champiñones en cuartos junto con el calabacín troceado.","Emplatar el lomo con el salteado de verduras."]),
+lentejas_zanahoria:R("Lentejas con zanahoria y patata",[["Lenteja seca",70,"(1 vaso pequeño de 100ml)"],["Zanahoria",80,"(1 unidad mediana)"],["Patata",150,"(1 unidad pequeña)"],["Laurel",2,"(al gusto)"],["Aceite de oliva",5,"(1 cucharada de postre)"]],["Dejar a remojo las lentejas la noche anterior.","En olla rápida añadir la zanahoria y la patata troceadas junto con el laurel.","Incorporar las lentejas, cubrir de agua y cocer 20 minutos.","Reposar, emplatar con un chorro de aceite de oliva en crudo."]),
+merluza_canonigos:R("Merluza con ensalada de canónigos y boniato",[["Filete de merluza",250,"(2 filetes)"],["Boniato camote batata",200,"(2 unidades pequeñas)"],["Canónigos",80,"(1 plato mediano)"],["Aceite de oliva",15],["Pimentón",2,"(al gusto)"]],["Lavar el boniato, pinchar con cuchillo, colocar en recipiente apto para microondas y cocinar a máxima potencia 10 minutos.","Cocinar el lomo de merluza en sartén caliente, 2 minutos por el lado de la piel y luego dar la vuelta.","Calentar el aceite, retirar del fuego, añadir el pimentón y remover para obtener una salsa aromática.","Colocar la merluza en el plato, regarla con la salsa y servir con el boniato en rodajas y la ensalada de canónigos."]),
+fajitas_pavo:R("Fajitas de pavo con vegetales frescos",[["Pollo pechuga solomillo",175],["Fajita integral tortilla mejicana",80,"(2 unidades)"],["Lechuga",35,"(2 hojas grandes)"],["Cebolla paiteña",45,"(1/3 unidad)"],["Limón",75,"(5 rodajas)"],["Aceite de oliva",10,"(1 cucharada sopera)"],["Pimienta negra",0.5],["Comino",0.5]],["Preparar los vegetales: lavar y cortar la lechuga en tiras, cortar la cebolla en tiras finas.","Mezclar la pechuga en tiras con aceite, comino, sal y pimienta.","Cocinar el pavo en sartén a fuego medio-alto 5-6 minutos hasta que esté dorado.","Calentar la tortilla en sartén o microondas unos segundos.","Colocar el pavo en el centro, añadir lechuga y cebolla, exprimir limón y doblar."]),
+revuelto_champinones:R("Revuelto de champiñones",[["Huevo de gallina",180,"(3 unidades talla M)"],["Champiñón o seta",150,"(7 unidades medianas)"],["Aceite de oliva",10,"(1 cucharada sopera)"]],["Saltear en una sartén con el aceite el champiñón laminado.","Batir el huevo y agregar al champiñón. Cuajar removiendo sin parar."]),
+salteado_pimiento:R("Salteado de pimiento rojo con cebolla",[["Pimiento rojo",180,"(1 unidad mediana)"],["Cebolla o cebolleta",100,"(1 cebolleta)"],["Aceite de oliva",8,"(1 cucharada de postre)"],["Pimienta negra",1,"(al gusto)"]],["Lavar y cortar en tiras el pimiento. Pelar y trocear la cebolla de forma similar.","En sartén caliente con aceite, rehogar el pimiento 10 minutos a fuego suave.","Añadir las tiras de cebolla y rehogar hasta que toda la verdura esté blanda.","Emplatar caliente."]),
+calabacin_vapor:R("Calabacín con zanahoria al vapor en microondas",[["Mezcla verduras paisana al vapor",200,"(1 bolsa)"],["Aceite de oliva",8,"(1 cucharada de postre)"]],["Introducir la bolsa sin abrir ni perforar en el microondas a máxima potencia 2 minutos.","Abrir la bolsa con cuidado, servir y aliñar con el aceite de oliva."]),
+tortilla_jamon_canonigos:R("Tortilla francesa y jamón serrano con canónigos y maíz",[["Huevo de gallina",120,"(2 unidades talla M)"],["Jamón serrano",60,"(6 lonchas)"],["Maíz dulce enlatado",50,"(1/2 lata pequeña)"],["Canónigos",50,"(1 plato pequeño)"],["Aceite de oliva",10,"(1 cucharada sopera)"]],["Poner al fuego una sartén ligeramente engrasada.","Verter el huevo batido y dejar cuajar 3 minutos, doblar por la mitad y voltear.","Emplatar la tortilla con el jamón serrano y la ensalada de canónigos y maíz aliñada con aceite."]),
+pollo_muslo:R("Muslo de pollo con ensalada de patata, pimiento y aceitunas",[["Pollo muslo/contramuslo",440],["Patata",250,"(1 unidad mediana)"],["Pimiento verde",60,"(4 rodajas)"],["Aceituna negra",30,"(10 unidades)"],["Aceite de oliva",10,"(1 cucharada sopera)"],["Vinagre",10,"(al gusto)"]],["Cocer la patata lavada 20 min. Pelar, trocear en dados y dejar templar en un bol.","Trocear el pimiento y añadirlo con las aceitunas. Aliñar con aceite y vinagre de manzana.","Dorar el muslo en la parrilla, voltear y terminar hasta que esté bien hecho.","Servir el pollo con la ensalada de guarnición."]),
+poke_langostinos:R("Poke bowl de langostinos con arroz basmati y arándanos",[["Langostino",180,"(10 unidades)"],["Arroz basmati crudo",70,"(1 vaso pequeño)"],["Zanahoria",60,"(1 unidad pequeña)"],["Calabacín",80],["Lechuga",30,"(2 hojas)"],["Arándanos",40,"(20 unidades)"],["Aceite de oliva",5,"(1 cucharada de postre)"]],["Cocer el arroz según el envase y escurrir.","Lechuga en juliana, calabacín en rodajas y zanahoria rallada, con zumo de limón.","Montar el bol: arroz, langostinos cocidos y pelados, verduras y arándanos.","Aliñar con aceite de oliva."]),
+alubias:R("Alubias guisadas con patata y costilla",[["Alubias",70,"(1 vaso pequeño)"],["Costilla de cerdo",185],["Patata",75],["Cebolla hervida",30,"(1/4 unidad)"],["Aceite de oliva",8,"(1 cucharada de postre)"]],["Poner las alubias a remojo la noche anterior.","Sofreír la cebolla picada, añadir la patata en trozos y rehogar.","Agregar las alubias, cubrir de agua y cocer 50 min a fuego suave.","Dorar la costilla en trozos y añadirla los últimos 10 min.","Reposar unos minutos y servir."]),
+espaguetis:R("Espaguetis con almejas y verduras",[["Espagueti",80,"(2/10 del paquete)"],["Almejas",260,"(20 medianas)"],["Zanahoria",120],["Cebolla o cebolleta",120,"(1 cebolleta)"],["Champiñón o seta",120,"(5 medianos)"],["Aceite de oliva",10,"(1 cucharada sopera)"]],["Cocer los espaguetis 12 min y escurrir.","Pochar cebolla y zanahoria, añadir los champiñones en cuartos y saltear.","Agregar las almejas y cocinar hasta que se abran.","Añadir los espaguetis y mezclar."]),
+poke_garbanzos:R("Poke bowl de garbanzos, salmón y aguacate",[["Salmón",170,"(1 rodaja)"],["Garbanzos cocidos",140],["Tomate crudo",200,"(1 y 1/2 mediano)"],["Aguacate",100,"(1/2 pieza)"],["Rúcula",40],["Semillas de calabaza",10,"(1 cucharada sopera)"],["Mostaza",8],["Lima",75],["Aceite de oliva",10,"(1 cucharada sopera)"]],["Dorar el salmón en dados. Trocear aguacate y tomate, salpimentar y mezclar con el salmón.","Mezclar los garbanzos con la rúcula y colocarlos en un lado del bol.","Poner al lado la mezcla de salmón y espolvorear las semillas.","Vinagreta: mostaza, zumo de lima y aceite. Aliñar."]),
+guisantes:R("Guisantes tricolor",[["Guisante congelado",200,"(1 y 1/2 vaso)"],["Zanahoria",120],["Patata",150,"(1 unidad pequeña)"],["Cebolla blanca",120,"(1 mediana)"],["Laurel",2],["Aceite de oliva",5,"(1 cucharada de postre)"]],["Dorar la cebolla troceada con el aceite.","Añadir patata y zanahoria en trozos y los guisantes. Rehogar.","Incorporar el laurel, cubrir de agua y cocer hasta que estén tiernos."]),
+huevos_escalfados:R("Huevos escalfados",[["Huevo de gallina",120,"(2 unidades M)"],["Vinagre",15]],["Cascar cada huevo en una taza.","Agua con un chorro de vinagre casi a hervir; hacer un remolino.","Dejar caer el huevo en el centro, 3 min, y retirar con espumadera."]),
+ensalada_mixta:R("Ensalada mixta",[["Lechuga",40,"(2 hojas)"],["Zanahoria",60,"(1 unidad pequeña)"],["Cebolla o cebolleta",50,"(1/3 de cebolleta)"],["Aceite de oliva",8,"(1 cucharada de postre)"]],["Lavar, pelar y trocear las hortalizas.","Mezclar y aliñar con aceite."]),
+solomillo_setas:R("Solomillo de ternera a la plancha con setas",[["Solomillo de ternera",200],["Champiñón o seta",150,"(7 medianas)"],["Aceite de oliva",8,"(1 cucharada de postre)"]],["Asar el solomillo en medallones a la plancha.","Saltear las setas laminadas con el aceite.","Emplatar el solomillo con las setas."]),
+patatas_horno:R("Patatas al horno",[["Patata",170,"(1 unidad mediana)"],["Aceite de oliva",8,"(1 cucharada de postre)"]],["Precalentar el horno a 180 ºC.","Partir las patatas por la mitad y hacer cortes en la pulpa.","Hornear con el aceite y hierbas 25-35 min, hasta que estén tiernas."]),
+albondigas:R("Albóndigas con salsa de tomate",[["Carne picada ternera",180],["Tomate puré",225],["Ajo",10,"(2 dientes)"],["Perejil",10],["Aceite de oliva",10,"(1 cucharada sopera)"],["Pimienta negra",2]],["Picar ajo y perejil. Salpimentar la carne y amasar con el picadillo.","Formar bolas aplanadas y dorarlas por ambos lados. Reservar.","Sofreír el tomate con el aceite hasta obtener salsa.","Meter las albóndigas en la salsa y cocinar unos minutos."]),
+pizza:R("Pizza con verduras y pollo",[["Base de pizza",120,"(1/2 base redonda)"],["Tomate frito",60,"(1,5 vasos de 100 ml)"],["Mozzarella para gratinar",30,"(2 cucharadas)"],["Pollo pechuga",120,"(1 filete)"],["Pimiento rojo",54],["Pimiento verde",54]],["Estirar la base en la placa de horno.","Cubrir con tomate y mozzarella.","Colocar los pimientos en rodajas y el pollo.","Hornear 15 min a 200 ºC."]),
+dorada:R("Dorada al papillote con gambas",[["Dorada",370,"(3/4 de unidad de 540 g)"],["Gamba o camarón",80,"(7-10 unidades)"],["Cebolla o cebolleta",100,"(1 cebolleta)"],["Aceite de oliva",10,"(1 cucharada sopera)"]],["Pochar la cebolla en dados, añadir las gambas peladas y rehogar.","Lomo de dorada sazonado sobre papel de aluminio, con el salteado encima.","Cerrar el paquete y cocinar en sartén caliente 15 min.","Abrir con cuidado (vapor) y emplatar."]),
+hamburguesa:R("Hamburguesa de ternera con ensalada de rúcula y maíz",[["Hamburguesa de ternera",200],["Rúcula",50],["Maíz dulce enlatado",70,"(1/2 lata)"],["Aceite de oliva",8,"(1 cucharada de postre)"]],["Asar la hamburguesa a la plancha.","Mezclar la rúcula con el maíz escurrido y aliñar.","Emplatar la hamburguesa con la ensalada."]),
+tortilla_patatas:R("Tortilla de patatas y cebolla",[["Huevo de gallina",180,"(3 unidades M)"],["Patata",300,"(1 unidad grande)"],["Cebolla blanca",50,"(1/2 unidad pequeña)"],["Aceite de oliva",15]],["Patata y cebolla en rodajas finas: pochar en aceite hasta que estén blandas y escurrir.","Batir los huevos y mezclar con la patata y la cebolla.","Cuajar a fuego suave en sartén ligeramente engrasada.","Dar la vuelta y cuajar el otro lado."]),
+alitas:R("Alitas de pollo asadas a la miel",[["Ala de pollo con piel",250],["Miel",30,"(1 cucharada sopera)"],["Ajo",8,"(2 dientes)"],["Pimentón",1],["Pimienta negra",1],["Aceite de oliva",15]],["Precalentar el horno a 200 ºC.","Mezclar aceite, miel, pimentón, ajo y pimienta.","Bañar las alitas con la mezcla.","Hornear 25-30 min dándoles la vuelta a mitad, hasta que doren."]),
+merluza_yogur:R("Merluza a la plancha con salsa de yogur sobre judías verdes",[["Merluza",250,"(1/4 de unidad de 1 kg)"],["Judía verde",150,"(1 plato pequeño)"],["Yogur natural",125,"(1 unidad)"],["Nuez pelada",20,"(4 nueces)"],["Limón",75,"(5 rodajas)"],["Aceite de oliva",15],["Pimienta negra",0.5]],["Asar la merluza a la plancha.","Cocer las judías 15 min, escurrir y saltear con el aceite.","Salsa: yogur con nueces picadas, ralladura de limón, un chorrito de aceite, sal y pimienta.","Judías de base, merluza encima y salsa por encima."])
+};
+const PLANES=[
+{id:"s1",nombre:"Septiembre",data:[{dia:"Lunes",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 50g · Pavo lonchas 80g · Tomate 40g · Nectarina 130g",k:345},pa:null,c:{t:"Crema de verduras · Pollo, pechuga o solomillo 220g · Patata 350g · Melón 150g",k:660,r:["crema_verduras"]},m:{t:"Pan integral 50g · Jamón cocido 60g",k:190},n:{t:"Revuelto de champiñones (3 huevos) · Pan integral 35g · Yogur sin lactosa 120g · Uva negra 95g",k:610,r:["revuelto_champinones"]}},
+{dia:"Martes",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Plátano 170g",k:230},pa:{t:"Pan integral 85g · Tomate 40g · Jamón serrano 60g · Nectarina 130g",k:415},c:{t:"Arroz con zanahorias · Atún en agua 120g · Uva blanca 80g",k:645,r:["arroz_zanahorias"]},m:{t:"Yogur sin lactosa 120g · Melón 250g",k:155},n:{t:"Pollo, pechuga o solomillo 220g · Parrillada de calabacín y berenjena · Patata 250g · Pan integral 25g",k:665,r:["parrillada"]}},
+{dia:"Mi\u00e9rcoles",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 50g · Pavo lonchas 80g · Melón 150g",k:330},pa:null,c:{t:"Alubias guisadas con patata y costilla · Uva blanca 80g",k:865,r:["alubias_sept"]},m:{t:"Yogur sin lactosa 120g · Melón 250g",k:155},n:{t:"Fajitas de pavo con vegetales frescos",k:560,r:["fajitas_pavo"]}},
+{dia:"Jueves",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Plátano 170g",k:230},pa:{t:"Pan integral 70g · Pavo lonchas 80g · Tomate 40g · Nectarina 100g",k:305},c:{t:"Macarrones 90g · Tomate triturado natural 30g · Carne picada de ternera 150g · Sandía 395g",k:700,r:[]},m:{t:"Pan integral 50g · Jamón cocido 60g",k:190},n:{t:"Crema de verduras · Dorada 270g · Patata 300g · Yogur sin lactosa 120g",k:640,r:["crema_verduras"]}},
+{dia:"Viernes",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 50g · Jamón serrano 50g · Tomate 40g · Sandía 180g",k:375},pa:null,c:{t:"Crema de verduras · Lomo de cerdo con champiñones y calabacín · Yogur sin lactosa 120g",k:570,r:["crema_verduras", "lomo_champinones"]},m:{t:"Pan integral 50g · Jamón cocido 50g",k:180},n:{t:"Salmón con salteado de cuscús y calabacín",k:740,r:["salmon_cuscus"]}},
+{dia:"S\u00e1bado",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 65g · Pavo lonchas 80g · Tomate 40g · Sandía 280g",k:405},pa:null,c:{t:"Ensalada de garbanzos con tomate, guisantes y almendras · Huevo 65g (1 ud M)",k:730,r:["garbanzos_guisantes"]},m:{t:"Yogur sin lactosa 120g · Uva blanca 95g",k:135},n:{t:"Pollo, pechuga o solomillo 220g · Parrillada de calabacín y berenjena · Patata 250g",k:605,r:["parrillada"]}},
+{dia:"Domingo",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 65g · Huevo 130g (2 uds) · Tomate 40g · Melón 150g",k:475},pa:null,c:{t:"Ensalada de pasta con maíz · Langostino 160g · Atún en agua 60g",k:530,r:["ensalada_pasta"]},m:{t:"Yogur sin lactosa 120g · Melón 250g",k:155},n:{t:"Tortilla francesa con tomate y pepino · Pan integral 50g · Sandía 180g",k:590,r:["tortilla_tomate_pepino"]}}]},
+{id:"sept",nombre:"Septiembre 2",data:[{dia:"Lunes",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 50g · Pavo lonchas 80g · Nectarina 130g",k:340},pa:null,c:{t:"Crema de verduras · Pollo, pechuga o solomillo 220g · Patata 350g · Melón 150g",k:660,r:["crema_verduras"]},m:{t:"Pan integral 50g · Jamón cocido 60g",k:190},n:{t:"Revuelto de champiñones (3 huevos) · Pan integral 35g · Yogur sin lactosa 120g · Sandía 180g",k:600,r:["revuelto_champinones"]}},
+{dia:"Martes",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Plátano 170g",k:230},pa:{t:"Pan integral 85g · Jamón serrano 60g · Nectarina 130g",k:410},c:{t:"Arroz con zanahorias · Atún en agua 120g · Nectarina 100g",k:635,r:["arroz_zanahorias"]},m:{t:"Yogur sin lactosa 120g · Melón 250g",k:155},n:{t:"Pollo, pechuga o solomillo 220g · Salteado de pimiento rojo con cebolla · Patata 250g · Pan integral 25g",k:625,r:["salteado_pimiento"]}},
+{dia:"Mi\u00e9rcoles",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 50g · Pavo lonchas 80g · Melón 150g",k:330},pa:null,c:{t:"Alubias guisadas con patata y costilla · Melón 150g",k:850,r:["alubias_sept"]},m:{t:"Yogur sin lactosa 120g · Melón 250g",k:155},n:{t:"Fajitas de pavo con vegetales frescos",k:560,r:["fajitas_pavo"]}},
+{dia:"Jueves",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Plátano 170g",k:230},pa:{t:"Pan integral 70g · Pavo lonchas 80g · Nectarina 100g",k:300},c:{t:"Macarrones 90g · Tomate triturado natural 30g · Carne picada de ternera 150g · Sandía 395g",k:700,r:[]},m:{t:"Pan integral 50g · Jamón cocido 60g",k:190},n:{t:"Crema de verduras · Dorada 270g · Patata 300g · Yogur sin lactosa 120g",k:640,r:["crema_verduras"]}},
+{dia:"Viernes",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 50g · Jamón serrano 50g · Sandía 180g",k:370},pa:null,c:{t:"Crema de verduras · Lomo de cerdo con champiñones y calabacín · Yogur sin lactosa 120g",k:570,r:["crema_verduras", "lomo_champinones"]},m:{t:"Pan integral 50g · Jamón cocido 50g",k:180},n:{t:"Salmón con salteado de cuscús y calabacín",k:740,r:["salmon_cuscus"]}},
+{dia:"S\u00e1bado",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 65g · Pavo lonchas 80g · Sandía 280g",k:400},pa:null,c:{t:"Ensalada de garbanzos con tomate, guisantes y almendras · Huevo 65g (1 ud M)",k:730,r:["garbanzos_guisantes"]},m:{t:"Yogur sin lactosa 120g · Nectarina 100g",k:115},n:{t:"Pollo, pechuga o solomillo 220g · Calabacín con zanahoria, cebolla y puerro al vapor · Patata 250g",k:565,r:["calabacin_vapor"]}},
+{dia:"Domingo",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 65g · Huevo 130g (2 uds) · Melón 150g",k:470},pa:null,c:{t:"Ensalada de pasta con maíz · Langostino 160g · Atún en agua 60g",k:530,r:["ensalada_pasta"]},m:{t:"Yogur sin lactosa 120g · Melón 250g",k:155},n:{t:"Tortilla francesa y pechuga de pavo con rúcula y cebolla · Pan integral 50g · Sandía 180g",k:640,r:["tortilla_pavo_rucula"]}}]},
+{id:"oct",nombre:"Octubre",data:[{dia:"Lunes",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 50g · Pavo lonchas 80g · Nectarina 130g",k:335},tp:{t:"Nuez pelada 10g (2 nueces) · Plátano 80g",k:135},pa:null,c:{t:"Pollo con ensalada sencilla de patata · Nectarina 100g",k:685,r:["pollo_ensalada_patata"]},m:null,n:{t:"Pan integral 65g · Hamburguesa de ternera con calabacín · Yogur sin lactosa 120g · Frambuesa 45g",k:760,r:["hamburguesa_calabacin"]}},
+{dia:"Martes",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Plátano 170g",k:230},pa:{t:"Pan integral 85g · Jamón serrano 60g · Nectarina 130g",k:410},c:{t:"Macarrones 90g · Tomate triturado natural 30g · Carne picada de ternera 150g · Caqui 160g",k:690,r:[]},m:{t:"Yogur sin lactosa 120g · Mango 200g",k:190},n:{t:"Pollo, pechuga o solomillo 220g · Salteado de pimiento rojo con cebolla · Patata 250g · Pan integral 25g",k:625,r:["salteado_pimiento"]}},
+{dia:"Mi\u00e9rcoles",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 50g · Pavo lonchas 80g · Nectarina 100g",k:320},tp:{t:"Nuez pelada 10g (2 nueces) · Caqui 160g",k:180},pa:null,c:{t:"Ensalada de garbanzos con pimientos, maíz y nueces · Atún en agua 60g · Huevo 65g · Piña 200g · Nectarina 100g",k:775,r:["ensalada_garbanzos_pimientos"]},m:null,n:{t:"Fajitas de pavo con vegetales frescos",k:560,r:["fajitas_pavo"]}},
+{dia:"Jueves",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Plátano 170g",k:230},pa:{t:"Pan integral 70g · Pavo lonchas 80g · Nectarina 100g",k:300},c:{t:"Ensalada de arroz · Huevo 130g (2 uds) · Atún en agua 60g · Nuez pelada 10g · Nectarina 100g",k:815,r:["ensalada_arroz"]},m:{t:"Pan integral 50g · Jamón cocido 60g",k:190},n:{t:"Bacalao a la plancha con verduras · Patata 250g · Yogur sin lactosa 120g",k:710,r:["bacalao_verduras"]}},
+{dia:"Viernes",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 50g · Jamón serrano 50g · Sandía 180g",k:370},tp:{t:"Nuez pelada 10g (2 nueces) · Caqui 160g",k:180},pa:null,c:{t:"Crema de verduras · Lomo de cerdo con champiñones y calabacín · Patata 300g · Yogur sin lactosa 120g",k:730,r:["crema_verduras", "lomo_champinones"]},m:null,n:{t:"Revuelto de champiñones · Pan integral 35g · Yogur sin lactosa 120g · Nectarina 130g",k:600,r:["revuelto_champinones"]}},
+{dia:"S\u00e1bado",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 65g · Pavo lonchas 80g · Sandía 280g",k:400},pa:null,c:{t:"Lentejas con zanahoria y patata",k:430,r:["lentejas_zanahoria"]},m:{t:"Yogur sin lactosa 120g · Nectarina 100g",k:115},n:{t:"Pollo, pechuga o solomillo 220g · Calabacín con zanahoria, cebolla y puerro al vapor · Patata 250g",k:565,r:["calabacin_vapor"]}},
+{dia:"Domingo",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 65g · Huevo 130g (2 uds) · Melón 150g",k:470},pa:null,c:{t:"Merluza con ensalada de canónigos y boniato · Yogur sin lactosa 120g",k:600,r:["merluza_canonigos"]},m:{t:"Yogur sin lactosa 120g · Melón 250g · Caqui 160g",k:270},n:{t:"Tortilla francesa y jamón serrano con canónigos y maíz · Pan integral 50g",k:580,r:["tortilla_jamon_canonigos"]}}]},
+{id:"nov",nombre:"Noviembre",data:[
+{dia:"Lunes",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Plátano 170g",k:230},pa:{t:"Pan integral 85g · Pechuga pavo lonchas 80g · Melón 250g",k:380},c:{t:"Muslo de pollo deshuesado a la plancha (440g) con ensalada de patata 250g, pimiento y aceitunas · Caqui 80g",k:700,r:["pollo_muslo"]},m:{t:"Granada 215g",k:100},n:{t:"Albóndigas con salsa de tomate (ternera 180g) · Pan integral 25g · Yogur sin lactosa 120g",k:650,r:["albondigas"]}},
+{dia:"Martes",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Plátano 170g",k:230},pa:{t:"Pan integral 85g · Jamón serrano 60g · Melón 250g",k:430},c:{t:"Poke bowl de langostinos 180g con arroz basmati 70g y arándanos · Yogur sin lactosa 120g",k:600,r:["poke_langostinos"]},m:{t:"Nectarina 150g",k:70},n:{t:"Pizza con verduras y pollo (1/2 base, 120g) · Yogur sin lactosa 120g · Chocolate negro 10g",k:720,r:["pizza"]}},
+{dia:"Miércoles",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Plátano 170g",k:230},pa:{t:"Pan integral 85g · Pechuga pavo lonchas 80g · Mandarinas 180g",k:380},c:{t:"Alubias guisadas con patata y costilla (alubias 70g, costilla 185g) · Mandarinas 180g",k:700,r:["alubias"]},m:{t:"Caqui 160g · Nuez pelada 10g",k:170},n:{t:"Dorada al papillote con gambas (dorada 370g) · Puré de patatas instantáneo 40g",k:640,r:["dorada"]}},
+{dia:"Jueves",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Plátano 170g",k:230},pa:{t:"Pan integral 70g · Pechuga pavo lonchas 80g · Caqui 80g",k:320},c:{t:"Espaguetis con almejas y verduras (espagueti 80g, almejas 260g) · Melón 150g",k:580,r:["espaguetis"]},m:{t:"Pan integral 50g · Jamón cocido 60g",k:200},n:{t:"Hamburguesa de ternera 200g con ensalada de rúcula y maíz · Patata 250g · Yogur sin lactosa 120g · Chocolate negro 10g",k:850,r:["hamburguesa"]}},
+{dia:"Viernes",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Plátano 170g",k:230},pa:{t:"Pan integral 50g · Jamón serrano 50g · Melón 150g",k:290},c:{t:"Poke bowl de garbanzos, salmón y aguacate · Mandarinas 180g",k:900,r:["poke_garbanzos"]},m:{t:"Yogur sin lactosa 120g · Nectarina 150g · Chocolate negro 10g",k:180},n:{t:"Tortilla de patatas y cebolla (3 huevos, patata 300g) · Yogur sin lactosa 120g",k:700,r:["tortilla_patatas"]}},
+{dia:"Sábado",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 60g · Pechuga pavo lonchas 80g · Caqui 80g",k:360},pa:null,c:{t:"Guisantes tricolor · Huevos escalfados (2 huevos) · Mandarinas 180g",k:600,r:["guisantes","huevos_escalfados"]},m:{t:"Yogur sin lactosa 120g · Chocolate negro 10g",k:115},n:{t:"Alitas de pollo asadas a la miel (250g) · Puré de patatas instantáneo 40g",k:840,r:["alitas"]}},
+{dia:"Domingo",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 60g · Huevo 130g (2 uds) · Melón 150g",k:460},pa:null,c:{t:"Ensalada mixta · Solomillo de ternera 200g con setas · Patatas al horno 170g · Yogur sin lactosa 120g",k:740,r:["ensalada_mixta","solomillo_setas","patatas_horno"]},m:{t:"Melón 250g",k:85},n:{t:"Merluza a la plancha 250g con salsa de yogur sobre judías verdes · Pan integral 50g",k:710,r:["merluza_yogur"]}}
+]},
+{id:"general",nombre:"General",data:[
+{dia:"Lunes",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 50g · Pavo lonchas 80g · Tomate 40g · Nectarina 130g",k:340},pa:null,c:{t:"Verdura (pimiento, champiñón, cebolla, calabacín) · Legumbre 100g / patata 350g / quinoa 95g / boniato 300g · Pollo, pechuga o solomillo 220g · Fruta (manzana 180g)",k:740,r:["verdura"]},m:{t:"Pan integral 50g · Jamón cocido 60g",k:180},n:{t:"Verdura (pimiento, champiñón, cebolla, calabacín) · Carne 150g / pescado 180g / 3 huevos / 2 huevos y 1 lata de atún · Pan integral 35g · Yogur sin lactosa 120g · Fruta (manzana 180g)",k:540,r:["verdura"]}},
+{dia:"Martes",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Plátano 170g",k:220},pa:{t:"Pan integral 85g · Tomate 40g · Jamón serrano 60g · Nectarina 130g",k:415},c:{t:"Arroz 100g o pasta 110g · Carne 150g / pescado 180g / 3 huevos / 2 huevos y 1 lata de atún · Fruta (manzana 180g)",k:610,r:[]},m:{t:"Yogur sin lactosa 120g · Melón 250g",k:155},n:{t:"Verdura (pimiento, champiñón, cebolla, calabacín) · Pollo, pechuga o solomillo 220g · Patata 250g · Pan integral 25g",k:635,r:["verdura"]}},
+{dia:"Miércoles",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 50g · Pavo lonchas 80g · Melón 150g",k:325},pa:null,c:{t:"Legumbre 100g / patata 350g / quinoa 95g / boniato 300g · Fruta (manzana 180g)",k:380,r:[]},m:{t:"Yogur sin lactosa 120g · Melón 250g",k:155},n:{t:"Carne 180g / pescado 270g (merluza) · Pasta 40g / arroz 35g / quinoa 40g / patata 170g / legumbre 40g / pan 40g",k:370,r:[]}},
+{dia:"Jueves",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Plátano 170g",k:220},pa:{t:"Pan integral 70g · Pavo lonchas 80g · Tomate 40g · Nectarina 100g",k:305},c:{t:"Arroz 80g / pasta 85g / legumbre cocida 225g + patata 250g / legumbre cocida 225g + arroz 45g · Carne picada de ternera 150g · Fruta (manzana 180g)",k:630,r:[]},m:{t:"Pan integral 50g · Jamón cocido 60g",k:180},n:{t:"Verdura (pimiento, champiñón, cebolla, calabacín) · Carne 180g / pescado 270g (merluza) · Patata 300g · Yogur sin lactosa 120g",k:670,r:["verdura"]}},
+{dia:"Viernes",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 50g · Jamón serrano 50g · Tomate 40g · Sandía 180g",k:375},pa:null,c:{t:"Verdura (pimiento, champiñón, cebolla, calabacín) · Carne 200g / pescado blanco 300g (lubina, róbalo) / pescado azul 250g · Yogur sin lactosa 120g",k:470,r:["verdura"]},m:{t:"Pan integral 50g · Jamón cocido 50g",k:175},n:{t:"Verdura (pimiento, champiñón, cebolla, calabacín) · Carne 150g / pescado azul 220g",k:295,r:["verdura"]}},
+{dia:"Sábado",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 65g · Pavo lonchas 80g · Tomate 40g · Sandía 280g",k:400},pa:null,c:{t:"Patata 170g / boniato 120g / pasta o arroz 40g / quinoa 45g / legumbre seca 50g o cocida 225g · Huevo 65g (1 ud M)",k:220,r:[]},m:{t:"Yogur sin lactosa 120g · Uva blanca 95g (12 granos)",k:135},n:{t:"Verdura (pimiento, champiñón, cebolla, calabacín) · Pollo, pechuga o solomillo 220g · Patata 240g / quinoa 50g / legumbre 65g en crudo o 300g cocinada",k:565,r:["verdura"]}},
+{dia:"Domingo",d:{t:"Café 60g · Leche semi sin lactosa 150ml · Pan integral 65g · Huevo 130g (2 uds) · Tomate 40g · Melón 150g",k:475},pa:null,c:{t:"Verdura (pimiento, champiñón, cebolla, calabacín) · Arroz 50g / pasta 55g · Carne 180g / pescado 270g (merluza)",k:545,r:["verdura"]},m:{t:"Yogur sin lactosa 120g · Melón 250g",k:155},n:{t:"Pescado, pollo o pavo 150g / 3 huevos / 2 huevos y 1 lata de atún · Pan integral 50g · Fruta (manzana 180g)",k:375,r:[]}}
+]}
+];
+var planSel="general";
+function planObj(){return PLANES.filter(function(p){return p.id==="general"})[0];}
+let MENU_DATA=planObj().data;
+
+const SNACKS=[["Crudités con hummus","50–120","Pepino, zanahoria, cherry o pimiento + 1–2 cucharadas de hummus o salsa de yogur"],["Yogur natural con fruta","100–160","Yogur natural o skyr con fresas, arándanos, kiwi o media manzana"],["Manzana con canela","70–100","En gajos, con canela; unos segundos al micro si quieres"],["Palomitas caseras","80–120","20–25 g de maíz, al aire o con muy poco aceite"],["Tostada con tomate","90–140","Rebanada pequeña de pan integral, tomate triturado y orégano"],["Edamame","100–140","Cocidos y con especias (por 100 g)"],["Fruta preparada","50–100","Fresas, mandarina, kiwi, melón o sandía lavada y cortada"],["Queso fresco o cottage","80–140","Con pepino, pimienta, cebollino u orégano"],["Chocolate negro con fruta","90–130","10–15 g de chocolate negro y unas fresas"],["Huevo cocido con cherry","100–130","Para cuando llegas con mucha hambre a la merienda"],["Encurtidos","10–30","40–50 g. Llevan sal: modera y que no tengan azúcar"]];
+function renderSnacks(){
+var g=[["🥨 Crujiente","Palomitas o crudités con hummus"],["🍎 Dulce","Yogur con fruta o manzana con canela"],["🧂 Salado","Huevo cocido, tostada con tomate o encurtidos"],["💪 Saciante","Skyr, cottage o edamame"],["🍫 Chocolate","Chocolate negro con fruta"]];
+var h='<span class="slabel">Si te apetece picar</span><div class="menu-card">';
+g.forEach(function(x){h+='<div class="meal-row"><div class="meal-name">'+x[0]+'</div><div class="meal-text">'+x[1]+'</div></div>';});
+h+='<details class="meal-row"><summary>Ver los 11 snacks con kcal</summary>';
+SNACKS.forEach(function(s){h+='<div style="padding:9px 0;border-top:1px solid var(--border)"><b>'+s[0]+'</b> <span style="color:var(--lime);font-weight:700">~'+s[1]+' kcal</span><div class="meal-text" style="font-size:13px;color:var(--muted2)">'+s[2]+'</div></div>';});
+h+='<div class="meal-text" style="font-size:13px;margin-top:8px;color:var(--muted2)">Antes de picar: distingue hambre física de estrés, no te saltes comidas y prueba 5 min de pausa (infusión o paseo).</div></details></div>';
+return h;}
+const COMP=[{f:"1 sep",p:92.1,imc:30.1,c:96.5,ca:112,icc:0.86,br:29.2,pl:17.8},{f:"28 sep",p:87.6,imc:28.6,c:94,ca:109,icc:0.86,br:28.5,pl:35.4},{f:"2 nov",p:83.3,imc:27.2,c:88.5,ca:107.5,icc:0.82,br:29,pl:33.4}];
+function renderComposicion(){
+var rows=[["Peso (kg)","p",1],["IMC","imc",1],["Cintura (cm)","c",1],["Cadera (cm)","ca",1],["Índice cintura/cadera","icc",2],["Brazo corregido (cm)","br",1],["Σ 3 pliegues (mm)*","pl",1]];
+var f=function(v,d){return v.toFixed(d).replace('.',',');};
+var h='<span class="slabel">Composición corporal · Emen4Sport</span><div class="weight-log"><div class="wl-row" style="font-size:11px;font-weight:700;color:var(--muted)"><span style="flex:1.7"></span>'+COMP.map(function(m){return '<span style="flex:1;text-align:right">'+m.f+'</span>';}).join('')+'<span style="flex:1;text-align:right">Δ</span></div>';
+rows.forEach(function(r){var k=r[1],d=r[2],a=COMP[k==='pl'?1:0][k],dv=COMP[2][k]-a;
+h+='<div class="wl-row"><span style="flex:1.7;font-size:12px">'+r[0]+'</span>'+COMP.map(function(m){return '<span style="flex:1;text-align:right;font-weight:600">'+f(m[k],d)+'</span>';}).join('')+'<span style="flex:1;text-align:right;font-weight:800;color:'+(k==='br'?'var(--muted2)':'#16A34A')+'">'+(dv>0?'+':'')+f(dv,d)+'</span></div>';});
+h+='</div><div class="info-box" style="font-size:13px;line-height:1.6">Del 1 sep al 2 nov: <b>−8,8 kg</b> y <b>−8 cm de cintura</b>, con el brazo corregido estable (29,2 → 29,0), señal de que conservas masa muscular. Te quedan <b>3,3 kg</b> para los 80.<br><span style="color:var(--muted2)">*El 1 sep no se midió el subescapular: la Δ de pliegues va del 28 sep al 2 nov.</span></div>';
+return h;}
+const REC_CATS=[["all","Todas"],["carne","🍗 Carne"],["pescado","🐟 Pescado"],["huevo","🥚 Huevos"],["legumbre","🫘 Legumbres, arroz y pasta"],["verdura","🥦 Verduras"]];
+const REC_META={pollo_ensalada_patata:["carne","Sept"],hamburguesa_calabacin:["carne","Sept"],lomo_champinones:["carne","Sept"],fajitas_pavo:["carne","Sept"],pollo_muslo:["carne","Nov"],albondigas:["carne","Nov"],pizza:["carne","Nov"],hamburguesa:["carne","Nov"],alitas:["carne","Nov"],solomillo_setas:["carne","Nov"],bacalao_verduras:["pescado","Sept"],merluza_canonigos:["pescado","Sept"],salmon_cuscus:["pescado","Sept"],poke_langostinos:["pescado","Nov"],poke_garbanzos:["pescado","Nov"],dorada:["pescado","Nov"],merluza_yogur:["pescado","Nov"],revuelto_champinones:["huevo","Sept"],tortilla_jamon_canonigos:["huevo","Sept"],tortilla_pavo_rucula:["huevo","Sept"],tortilla_patatas:["huevo","Nov"],huevos_escalfados:["huevo","Nov"],lentejas_zanahoria:["legumbre","Sept"],ensalada_garbanzos_pimientos:["legumbre","Sept"],garbanzos_guisantes:["legumbre","Sept"],ensalada_arroz:["legumbre","Sept"],arroz_zanahorias:["legumbre","Sept"],ensalada_pasta:["legumbre","Sept"],alubias:["legumbre","Nov"],alubias_sept:["legumbre","Sept"],espaguetis:["legumbre","Nov"],guisantes:["legumbre","Nov"],crema_verduras:["verdura","Sept"],salteado_pimiento:["verdura","Sept"],calabacin_vapor:["verdura","Sept"],ensalada_mixta:["verdura","Nov"],patatas_horno:["verdura","Nov"],verdura:["verdura","General"],parrillada:["verdura","Sept"],tortilla_tomate_pepino:["huevo","Sept"]};
+var menuView="plan",recCat="all",recSearch="";
+function norm(t){return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function recFlags(r){const t=norm(r.ing.map(function(x){return x.n}).join(" "));const f=[];if(t.indexOf("salmon")>=0)f.push("salmón");if(t.indexOf("tomate crudo")>=0)f.push("tomate crudo");if(t.indexOf("queso")>=0||t.indexOf("mozzarella")>=0)f.push("queso");return f;}
+var recSrc="all",recView="platos",refPlan="nov",refDay=0;
+const PLAN_SHORT={s1:"Sept",sept:"Sept 2",oct:"Oct",nov:"Nov",general:"General"};
+const REC_USE={};
+PLANES.forEach(function(p){p.data.forEach(function(d){["c","n"].forEach(function(x){(d[x].r||[]).forEach(function(k){(REC_USE[k]=REC_USE[k]||{})[p.id]=1})})})});
+function recetaCard(k){
+const r=RECETAS[k],sk="rc_"+k,open=recipeState[sk]===true;
+const pt=Object.keys(REC_USE[k]||{}).map(function(i){return '<span class="rc-tag">'+PLAN_SHORT[i]+'</span>'}).join("");
+const fl=recFlags(r).map(function(x){return '<span class="rc-tag warn">lleva '+x+'</span>'}).join("");
+const sub=r.ing.slice(0,4).map(function(x){return x.n}).join(" · ");
+return '<div class="rc"><div class="rc-title">'+r.nombre+'</div><div class="rc-tags">'+pt+fl+'</div><div class="rc-sub">'+sub+'</div><div class="recipe-toggle" onclick="toggleRecipe(\''+sk+'\')">📖 '+(open?'Ocultar receta':'Ver receta y calcular cantidades')+'</div>'+(open?'<div class="recipe-box open">'+recipeBoxHtml(sk,[k])+'</div>':'')+'</div>';
+}
+function recListHtml(){
+const q=norm(recSearch.trim());
+const ks=Object.keys(RECETAS).filter(function(k){
+const m=REC_META[k]||["verdura",""];
+if(recCat!=="all"&&m[0]!==recCat)return false;
+if(recSrc!=="all"&&!(REC_USE[k]&&REC_USE[k][recSrc]))return false;
+if(!q)return true;
+const r=RECETAS[k];
+return norm(r.nombre+" "+r.ing.map(function(x){return x.n}).join(" ")).indexOf(q)>=0;
+});
+if(!ks.length)return '<div class="rc-empty">No hay recetas con ese filtro.</div>';
+return (recSrc==="general"?'<div class="rc-sub" style="margin-bottom:10px">El plan general no tiene recetas fijas (solo la verdura). Mira la 🧭 Guía del plan general.</div>':'')+ks.map(recetaCard).join("");
+}
+function setRecCat(c){recCat=c;renderContent();}
+function setRecSrc(c){recSrc=c;renderContent();}
+function setRecView(v){recView=v;renderContent();}
+function setRefPlan(p){refPlan=p;renderContent();}
+function setRefDay(i){refDay=i;renderContent();}
+function setRecSearch(v){recSearch=v;const el=document.getElementById("rec-list");if(el)el.innerHTML=recListHtml();}
+function setMenuView(v){menuView=v;renderContent();}
+function menuSeg(){return '<div class="seg"><button class="seg-btn'+(menuView==="plan"?' active':'')+'" onclick="setMenuView(\'plan\')">📅 Plan semanal</button><button class="seg-btn'+(menuView==="rec"?' active':'')+'" onclick="setMenuView(\'rec\')">📖 Recetario</button></div>';}
+function chipRow(items,cur,fn){return '<div class="rc-chips">'+items.map(function(c){return '<button class="rc-chip'+(cur===c[0]?' active':'')+'" onclick="'+fn+'(\''+c[0]+'\')">'+c[1]+'</button>'}).join("")+'</div>';}
+const REF_PLANS=[["s1","Septiembre"],["sept","Septiembre 2"],["oct","Octubre"],["nov","Noviembre"],["general","General"]];
+function refMenuHtml(){
+const P=PLANES.filter(function(p){return p.id===refPlan})[0],m=P.data[refDay],pre="rf_"+refPlan+"_"+refDay+"_";
+const nr=function(x){return Object.assign({},x,{r:[]})};
+return chipRow(REF_PLANS,refPlan,"setRefPlan")+'<div class="day-selector">'+DIAS_SHORT.map(function(d,i){return '<button class="day-btn'+(refDay===i?' active':'')+'" onclick="setRefDay('+i+')">'+d+'</button>'}).join("")+'</div><div class="menu-card">'
++mealBlock("Desayuno · 08:00",nr(m.d),"blue",pre+"d")
++(m.tp?mealBlock("Tentempié · 10:30",nr(m.tp),"orange",pre+"tp"):"")
++(m.pa?mealBlock("Post actividad · 12:30",nr(m.pa),"purple",pre+"pa"):"")
++mealBlock("Comida · 14:30",m.c,"blue",pre+"c")
++(m.m?mealBlock("Merienda · 18:00",nr(m.m),"orange",pre+"m"):"")
++mealBlock("Cena · 22:45",m.n,"purple",pre+"n")
++'<div class="menu-total"><span class="mt-label">Total '+m.dia+'</span><span class="mt-val">'+mealTotal(m)+' kcal</span></div></div>';
+}
+var cvFood="arroz",cvDir="k",cvVal="";
+const CV=[["legumbres","Legumbres",2.5],["patatas","Patatas",1.05],["pasta","Pasta",2],["arroz","Arroz",3]];
+function cvRes(){const f=CV.filter(function(x){return x[0]===cvFood})[0][2],v=parseFloat(cvVal);if(!(v>0))return "—";const r=cvDir==="k"?v*f:v/f;return (Math.round(r*10)/10)+" g "+(cvDir==="k"?"cocinado":"en crudo");}
+function setCvFood(x){cvFood=x;renderContent();}
+function setCvDir(x){cvDir=x;renderContent();}
+function setCvVal(v){cvVal=v;const e=document.getElementById("cv-res");if(e)e.textContent=cvRes();}
+function cvHtml(){
+const rows=CV.map(function(x){return '<div class="recipe-ing-row"><span class="recipe-ing-name">'+x[1]+'</span><span class="recipe-ing-base">100 g crudo</span><span class="recipe-ing-result">'+Math.round(x[2]*100)+' g</span></div>'}).join("");
+return '<div class="rc"><div class="rc-title">Crudo vs cocinado</div><div class="rc-sub">100 g de alimento crudo pesan esto una vez cocinado:</div>'+rows+'</div><div class="rc"><div class="rc-title">Calculadora</div>'+chipRow(CV.map(function(x){return [x[0],x[1]]}),cvFood,"setCvFood")+chipRow([["k","Crudo → cocinado"],["r","Cocinado → crudo"]],cvDir,"setCvDir")+'<input class="rc-search" type="number" inputmode="decimal" min="0" placeholder="Gramos ('+(cvDir==="k"?"en crudo":"cocinado")+')" value="'+cvVal+'" oninput="setCvVal(this.value)"/><div class="rc-title" id="cv-res">'+cvRes()+'</div><div class="rc-sub">Las cantidades del plan son en crudo, salvo que ponga "cocida" o "cocinada".</div></div>';
+}
+const GUIA=[
+["🥩 Proteína · elige una opción por comida",[["Carne 150 g · pescado 180 g · 3 huevos · 2 huevos + 1 lata de atún","Lun cena · Mar comida · Dom cena (pescado, pollo o pavo 150 g)"],["Pollo, pechuga o solomillo 220 g","Lun comida · Mar cena · Sáb cena"],["Carne 180 g · pescado 270 g (merluza)","Mié cena · Jue cena · Dom comida"],["Carne picada de ternera 150 g","Jue comida"],["Carne 200 g · pescado blanco 300 g (lubina, róbalo) · pescado azul 250 g","Vie comida"],["Carne 150 g · pescado azul 220 g","Vie cena"],["Huevo 65 g (1 ud M)","Sáb comida"]]],
+["🍚 Hidratos en la comida",[["Legumbre 100 g · patata 350 g · quinoa 95 g · boniato 300 g","Lun y Mié"],["Arroz 100 g o pasta 110 g","Mar"],["Arroz 80 g · pasta 85 g · legumbre cocida 225 g + patata 250 g · legumbre cocida 225 g + arroz 45 g","Jue"],["Patata 170 g · boniato 120 g · pasta o arroz 40 g · quinoa 45 g · legumbre seca 50 g o cocida 225 g","Sáb"],["Arroz 50 g o pasta 55 g","Dom"]]],
+["🥔 Hidratos en la cena",[["Pasta 40 g · arroz 35 g · quinoa 40 g · patata 170 g · legumbre 40 g · pan 40 g","Mié"],["Patata 250 g","Mar"],["Patata 300 g","Jue"],["Patata 240 g · quinoa 50 g · legumbre 65 g en crudo o 300 g cocinada","Sáb"],["Pan integral 35 g · 25 g · 50 g","Lun · Mar · Dom"]]],
+["🥦 Verdura (por ración)",[["Pimiento rojo 50 g · pimiento verde 50 g · champiñón o seta 50 g · cebolla 50 g · calabacín 50 g · aceite de oliva 8 g","Lun comida y cena · Mar cena · Jue cena · Vie comida y cena · Sáb cena · Dom comida"]]],
+["🍎 Fruta y lácteo",[["Fruta: manzana golden 180 g","Comida Lun a Jue · cena Lun y Dom"],["Yogur sin lactosa 120 g","Meriendas y algunas cenas"]]],
+["🔁 Intercambios que permite el plan",[["Los desayunos son equivalentes entre sí","Cualquier día"],["Las comidas de martes y jueves (más hidratos) se pueden intercambiar","Mar ↔ Jue"]]]
+];
+function guiaHtml(){
+return '<div class="rc"><div class="rc-title">Plan general: qué puedes elegir</div><div class="rc-sub">Este plan no trae recetas fijas: da raciones por grupo y tú eliges el plato. Para ideas de cómo cocinarlo, mira las recetas de los otros planes.</div><div class="recipe-toggle" onclick="setRecView(\'platos\')">🍽️ Ver recetas para variar</div></div>'+GUIA.map(function(g){return '<div class="rc"><div class="rc-title">'+g[0]+'</div>'+g[1].map(function(i){return '<div class="recipe-ing-row"><span class="recipe-ing-name">'+i[0]+'</span><span class="recipe-ing-base" style="width:110px;font-size:10px">'+i[1]+'</span></div>'}).join("")+'</div>'}).join("");
+}
+function renderRecetario(){
+const seg='<div class="rc-chips"><button class="rc-chip'+(recView==="platos"?' active':'')+'" onclick="setRecView(\'platos\')">🍽️ Platos</button><button class="rc-chip'+(recView==="menus"?' active':'')+'" onclick="setRecView(\'menus\')">🗓️ Menús de otros planes</button><button class="rc-chip'+(recView==="cv"?' active':'')+'" onclick="setRecView(\'cv\')">⚖️ Crudo vs cocinado</button><button class="rc-chip'+(recView==="guia"?' active':'')+'" onclick="setRecView(\'guia\')">🧭 Guía del plan general</button></div>';
+if(recView==="guia")return '<div class="rc-head">Recetario</div><div class="rc-intro">Raciones del plan general por grupo de alimentos.</div>'+seg+guiaHtml();
+if(recView==="cv")return '<div class="rc-head">Recetario</div><div class="rc-intro">Ayuda para pesar al cocinar.</div>'+seg+cvHtml();
+if(recView==="menus")return '<div class="rc-head">Recetario</div><div class="rc-intro">Menús semanales de planes anteriores, por si quieres ideas para variar. El plan que sigues ahora es el general.</div>'+seg+refMenuHtml();
+return '<div class="rc-head">Recetario</div><div class="rc-intro">'+Object.keys(RECETAS).length+' recetas de tus planes (septiembre, septiembre 2, octubre, noviembre y general). Ingredientes por ración.</div>'+seg+'<input class="rc-search" type="search" placeholder="Buscar plato o ingrediente…" value="'+recSearch.replace(/"/g,"&quot;")+'" oninput="setRecSearch(this.value)"/>'+chipRow([["all","Todos los planes"],["s1","Septiembre"],["sept","Septiembre 2"],["oct","Octubre"],["nov","Noviembre"],["general","General"]],recSrc,"setRecSrc")+chipRow(REC_CATS,recCat,"setRecCat")+'<div id="rec-list">'+recListHtml()+'</div>';
+}
+function openGuia(){recView="guia";setMenuView("rec");}
+function renderMenu(){return menuSeg()+(menuView==='rec'?renderRecetario():renderMenuBase()+'<div class="recipe-toggle" onclick="openGuia()">🧭 Ver guía de opciones del plan</div>'+renderSnacks());}
+var RENPHO=[["2026-09-05",92.05,17.58,19.1,74.47,48.05,53.76,12.0],["2026-09-06",91.9,17.46,19.0,74.44,48.06,53.76,12.0],["2026-09-07",91.25,17.25,18.9,74.0,47.72,53.47,12.0],["2026-09-08",91.05,17.21,18.9,73.84,47.62,53.36,12.0],["2026-09-09",90.5,16.92,18.7,73.58,47.51,53.12,12.0],["2026-09-10",90.4,16.9,18.7,73.5,47.46,53.06,12.0],["2026-09-11",89.9,16.72,18.6,73.18,47.2,52.86,12.0],["2026-09-12",89.45,16.55,18.5,72.9,47.05,52.6,12.0],["2026-09-14",89.75,16.69,18.6,73.06,47.12,52.77,12.0],["2026-09-16",88.6,16.3,18.4,72.3,46.69,52.19,11.0],["2026-09-17",88.3,16.16,18.3,72.14,46.53,52.1,11.0],["2026-09-18",88.35,16.17,18.3,72.18,46.56,52.13,11.0],["2026-09-19",88.1,16.12,18.3,71.98,46.43,51.98,11.0],["2026-09-20",87.8,15.98,18.2,71.82,46.36,51.89,11.0],["2026-09-21",88.0,16.02,18.2,71.98,46.46,52.01,11.0],["2026-09-22",87.8,15.98,18.2,71.82,46.36,51.89,11.0],["2026-09-23",88.55,16.2,18.3,72.35,46.67,52.24,11.0],["2026-09-24",87.9,16.0,18.2,71.9,46.41,51.95,11.0],["2026-09-25",87.45,15.83,18.1,71.62,46.26,51.68,11.0],["2026-09-26",86.9,15.64,18.0,71.26,45.97,51.44,11.0],["2026-09-27",86.75,15.62,18.0,71.14,45.89,51.36,11.0],["2026-09-28",87.25,15.79,18.1,71.46,46.16,51.56,11.0],["2026-09-29",86.85,15.63,18.0,71.22,45.94,51.42,11.0],["2026-09-30",87.4,15.82,18.1,71.58,46.23,51.65,11.0],["2026-10-01",87.2,15.78,18.1,71.42,46.13,51.54,11.0],["2026-10-06",86.5,15.48,17.9,71.02,45.85,51.29,11.0],["2026-10-07",86.05,15.32,17.8,70.73,45.69,51.03,11.0],["2026-10-08",85.65,15.16,17.7,70.49,45.48,50.88,11.0],["2026-10-09",85.7,15.17,17.7,70.53,45.51,50.91,11.0],["2026-10-10",85.55,15.14,17.7,70.41,45.43,50.82,10.0],["2026-10-11",85.65,15.16,17.7,70.49,45.48,50.88,11.0],["2026-10-12",86.1,15.33,17.8,70.77,45.72,51.06,11.0],["2026-10-13",85.95,15.3,17.8,70.65,45.64,50.97,11.0],["2026-10-14",86.1,15.33,17.8,70.77,45.72,51.06,11.0],["2026-10-15",85.95,15.3,17.8,70.65,45.64,50.97,11.0],["2026-10-16",85.25,15.0,17.6,70.25,45.35,50.72,10.0],["2026-10-17",84.9,14.94,17.6,69.96,45.17,50.52,10.0],["2026-10-18",85.2,15.0,17.6,70.2,45.33,50.69,10.0],["2026-10-20",85.75,15.18,17.7,70.57,45.53,50.94,11.0],["2026-10-21",86.1,15.33,17.8,70.77,45.72,51.06,11.0],["2026-10-22",85.45,15.12,17.7,70.33,45.37,50.76,10.0],["2026-10-23",85.55,15.14,17.7,70.41,45.43,50.82,10.0],["2026-10-24",84.85,14.93,17.6,69.92,45.14,50.49,10.0],["2026-10-25",84.9,14.94,17.6,69.96,45.17,50.52,10.0],["2026-10-26",84.65,14.81,17.5,69.84,45.03,50.45,10.0],["2026-10-29",84.8,14.84,17.5,69.96,45.11,50.54,10.0],["2026-10-30",85.15,14.99,17.6,70.16,45.3,50.66,10.0],["2026-10-31",85.1,14.98,17.6,70.12,45.27,50.63,10.0],["2026-11-01",84.75,14.83,17.5,69.92,45.09,50.51,10.0],["2026-11-02",84.35,14.68,17.4,69.67,44.96,50.27,10.0],["2026-11-03",84.0,14.62,17.4,69.38,44.77,50.06,10.0],["2026-11-04",84.3,14.67,17.4,69.63,44.93,50.24,10.0],["2026-11-06",84.5,14.79,17.5,69.71,44.95,50.36,10.0],["2026-11-07",83.75,14.49,17.3,69.26,44.72,50.0,10.0],["2026-11-10",84.05,14.62,17.4,69.43,44.8,50.09,10.0],["2026-11-12",83.7,14.48,17.3,69.22,44.7,49.97,10.0],["2026-11-13",83.5,14.45,17.3,69.05,44.59,49.85,10.0],["2026-11-14",83.7,14.48,17.3,69.22,44.7,49.97,10.0],["2026-11-15",84.0,14.62,17.4,69.38,44.77,50.06,10.0],["2026-11-17",83.6,14.46,17.3,69.14,44.64,49.91,10.0],["2026-11-18",83.8,14.5,17.3,69.3,44.75,50.03,10.0],["2026-11-19",83.3,14.33,17.2,68.97,44.48,49.81,10.0],["2026-11-20",83.7,14.48,17.3,69.22,44.7,49.97,10.0],["2026-11-23",84.2,14.65,17.4,69.55,44.88,50.18,10.0],["2026-11-24",82.7,14.14,17.1,68.56,44.24,49.54,10.0],["2026-11-25",82.45,14.02,17.0,68.43,44.19,49.39,10.0],["2026-11-26",82.5,14.03,17.0,68.48,44.22,49.42,10.0],["2026-11-27",82.2,13.97,17.0,68.23,44.06,49.24,9.0]];
+function rpAvg(rows,i){var v=rows.map(function(r){return r[i];}).filter(function(x){return x!=null;});return v.length?v.reduce(function(a,b){return a+b;},0)/v.length:null;}
+function rpFmt(x,d){return x==null?'–':x.toFixed(d==null?1:d).replace('.',',');}
+function rpDelta(a,b,d){if(a==null||b==null)return '–';var x=b-a;return (x>0?'+':'')+x.toFixed(d==null?1:d).replace('.',',');}
+function rpWeeks(){
+var out=[],cur=null;
+RENPHO.forEach(function(r){
+var dt=new Date(r[0]+'T12:00:00');var day=(dt.getDay()+6)%7;
+var mon=new Date(dt.getTime()-day*86400000);var key=mon.toISOString().slice(0,10);
+if(!cur||cur.k!==key){cur={k:key,rows:[]};out.push(cur);}
+cur.rows.push(r);
+});
+return out;
+}
+function renderRenpho(){
+if(!RENPHO.length)return '';
+var a=RENPHO.slice(0,3),b=RENPHO.slice(-3);
+function R(n,k,d,u){var x=rpAvg(a,k),y=rpAvg(b,k);return '<div class="wl-row"><span style="flex:1.7;font-size:12px">'+n+'</span><span style="flex:1;text-align:right">'+rpFmt(x,d)+u+'</span><span style="flex:1;text-align:right;font-weight:600">'+rpFmt(y,d)+u+'</span><span style="flex:1;text-align:right;font-weight:800">'+rpDelta(x,y,d)+'</span></div>';}
+var h='<span class="slabel">Composición · Báscula Renpho</span><div class="weight-log">';
+h+='<div class="wl-row" style="font-size:11px;font-weight:700;color:var(--muted)"><span style="flex:1.7"></span><span style="flex:1;text-align:right">Inicio</span><span style="flex:1;text-align:right">Ahora</span><span style="flex:1;text-align:right">Δ</span></div>';
+h+=R('Masa grasa (kg)',2,1,'')+R('% grasa',3,1,'')+R('Masa magra (kg)',4,1,'')+R('Músculo esquel. (kg)',5,1,'')+R('Agua (kg)',6,1,'')+R('Grasa visceral',7,0,'');
+h+='</div><span class="slabel">Media semanal · Renpho</span><div class="weight-log">';
+rpWeeks().forEach(function(x){var d=x.k.split('-');h+='<div class="wl-row"><span class="wl-date">Sem. '+d[2]+'/'+d[1]+'</span><span class="wl-val">'+rpFmt(rpAvg(x.rows,1),1)+' kg</span><span style="flex:1;text-align:right;font-size:12px">'+rpFmt(rpAvg(x.rows,3),1)+' % grasa</span></div>';});
+h+='</div><div class="info-box" style="font-size:12px;line-height:1.45;margin-bottom:10px">Inicio = media de los 3 primeros pesajes, Ahora = media de los 3 últimos. La Renpho marca ~1 kg más que la clínica; el reparto grasa/músculo/agua es una estimación que varía con la hidratación y el entreno. Fíate de la media semanal.</div>';
+return h;
+}
+function renderProgreso(){return renderProgresoBase()+renderRenpho()+renderComposicion();}
+const GOALS=[
+{id:"ejercicio",label:"Completar el entreno del día",emoji:"🏃"},
+{id:"dieta",label:"Seguir el menú de Emen exacto",emoji:"🍽️"},
+{id:"agua",label:"Beber 2 litros de agua",emoji:"💧"},
+{id:"sueno",label:"Dormir 7-8 horas",emoji:"😴"},
+];
+const DIAS_SHORT=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+const PESO_INICIAL=92.1;
+let logs={};
+let msgs=[{role:"assistant",content:"¡Hola Borja! 💪 Soy tu coach. Funcional en Emen mar+jue a las 7:10h, golf los viernes a las 17h, spinning lun+mié, golf el finde. Menú de Emen4Sport. Pregúntame lo que necesites."}];
+let currentTab="hoy";
+let openSemana=null;
+let menuDay=null;
+let chatLoading=false;
+let selectedDay=null;
+function todayKey(){return new Date().toISOString().split("T")[0];}
+function getDayIdx(){const d=new Date().getDay();return d===0?6:d-1;}
+function getTodayLog(){return logs[todayKey()]||{};}
+function getDoneCount(){return GOALS.filter(g=>getTodayLog()[g.id]).length;}
+// ─── SUPABASE REST API (sin SDK) ─────────────────────────────────────────────
+var SUPA_URL = 'https://zrwqdzjecjydshbqcgbh.supabase.co';
+var SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpyd3FkemplY2p5ZHNoYnFjZ2JoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg3Nzc5MzgsImV4cCI6MjEwNDM1MzkzOH0.mepssXJQmk955MlrzbiDuh7DY9cOmoQue4NG768e0JU';
+var syncTimeout = null;
+function supaHeaders(){
+return {
+'Content-Type':'application/json',
+'apikey': SUPA_KEY,
+'Authorization': 'Bearer ' + SUPA_KEY,
+'Prefer': 'return=minimal'
+};
+}
+async function loadStorage(){
+try{var s=localStorage.getItem("borja_v7");if(s)logs=JSON.parse(s);}catch(e){}
+if(!logs["2026-09-05"])logs["2026-09-05"]={w:92.1};
+if(!logs["2026-09-28"])logs["2026-09-28"]={w:87.6};
+if(!logs["2026-11-02"])logs["2026-11-02"]={w:83.3};
+try{if(!localStorage.getItem("borja_renpho_seed")){RENPHO.forEach(function(r){if(!logs[r[0]])logs[r[0]]={w:r[1]};});localStorage.setItem("borja_renpho_seed","1");}}catch(e){}
+try{var s2=localStorage.getItem("borja_v7_chat");if(s2)msgs=JSON.parse(s2);}catch(e){}
+try{
+var r=await fetch(SUPA_URL+'/rest/v1/coach_datos?id=eq.borja&select=logs',{
+method:'GET', headers: supaHeaders()
+});
+if(r.ok){
+var data=await r.json();
+if(data&&data[0]&&data[0].logs&&Object.keys(data[0].logs).length>0){
+var cloud=data[0].logs;
+var merged=Object.assign({},logs);
+Object.keys(cloud).forEach(function(k){
+if(merged[k]){merged[k]=Object.assign({},merged[k],cloud[k]);}
+else{merged[k]=cloud[k];}
+});
+logs=merged;
+if(!logs["2026-09-05"])logs["2026-09-05"]={w:92.1};
+localStorage.setItem("borja_v7",JSON.stringify(logs));
+renderContent();
+}
+} else {
+console.log('Supabase load failed:',r.status,await r.text());
+}
+}catch(e){console.log('Supabase load error:',e);}
+}
+function saveStorage(){
+try{localStorage.setItem("borja_v7",JSON.stringify(logs));}catch(e){}
+try{localStorage.setItem("borja_v7_chat",JSON.stringify(msgs));}catch(e){}
+if(syncTimeout)clearTimeout(syncTimeout);
+syncTimeout=setTimeout(syncToCloud,1500);
+}
+async function syncToCloud(){
+try{
+var r=await fetch(SUPA_URL+'/rest/v1/coach_datos?id=eq.borja',{
+method:'PATCH',
+headers: Object.assign({},supaHeaders(),{'Prefer':'return=minimal'}),
+body: JSON.stringify({logs:logs, updated_at:new Date().toISOString()})
+});
+if(!r.ok){
+var txt=await r.text();
+console.log('Supabase sync failed:',r.status,txt);
+} else {
+console.log('Supabase synced OK');
+}
+}catch(e){console.log('Supabase sync error:',e);}
+}
+function getDayIdxForKey(k){
+const d=new Date(k+'T12:00:00').getDay();
+return d===0?6:d-1;
+}
+function selectDay(el){
+var k=typeof el==='string'?el:(el.getAttribute?el.getAttribute('data-k'):el);
+selectedDay=k===todayKey()?null:k;
+renderContent();
+}
+function saveInformeFields(){
+var k=getInformeDay();
+['ejercicio','dieta','nota'].forEach(function(f){
+var fe=document.getElementById('inf-'+f);
+if(fe&&fe.value!==undefined)saveInforme(k,f,fe.value);
+});
+}
+function toggleGoalForDay(id,k){
+saveInformeFields();
+if(!logs[k])logs[k]={};
+logs[k][id]=!logs[k][id];
+saveStorage();
+renderContent();
+}
+function saveWeight(val){
+const v=parseFloat(val);
+if(isNaN(v)||v<=0)return;
+const k=selectedDay||todayKey();
+if(!logs[k])logs[k]={};
+logs[k].w=v;
+saveStorage();
+updateHeader();
+}
+function getLast7(){
+const res=[];const today=new Date();
+for(let i=6;i>=0;i--){
+const d=new Date(today);d.setDate(today.getDate()-i);
+const k=d.toISOString().split("T")[0];
+res.push({k,done:GOALS.filter(g=>logs[k]?.[g.id]).length,
+label:d.toLocaleDateString("es-ES",{weekday:"short"}).slice(0,2)});
+}return res;
+}
+function getWeightHistory(){
+return Object.entries(logs).filter(([,v])=>v&&v.w)
+.sort(([a],[b])=>a.localeCompare(b)).slice(-30);
+}
+function mealTotal(m){return m.d.k+(m.tp?m.tp.k:0)+(m.pa?m.pa.k:0)+m.c.k+(m.m?m.m.k:0)+m.n.k;}
+function updateHeader(){
+const di=getDayIdx();
+const plan=SEMANA_DATA[di];
+const tl=getTodayLog();
+const done=getDoneCount();
+document.getElementById("hdr-date").textContent=
+new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
+const hwEl=document.getElementById("hero-weight");
+const hlEl=document.getElementById("hero-lost");
+if(tl.w){
+hwEl.textContent=tl.w;
+const lost=Math.max(0,PESO_INICIAL-tl.w).toFixed(1);
+if(lost>0)hlEl.innerHTML=`<div class="hero-lost">↓ ${lost} kg perdidos</div>`;
+else hlEl.innerHTML="";
+} else {
+hwEl.textContent="—";hlEl.innerHTML="";
+}
+document.getElementById("hero-today-val").textContent=plan.titulo;
+document.getElementById("hero-today-hora").textContent=plan.hora||"";
+const pct=done/GOALS.length*100;
+const fill=document.getElementById("progress-fill");
+fill.style.width=pct+"%";
+fill.style.background=done===GOALS.length?"var(--lime)":"var(--blue)";
+document.getElementById("hero-count").textContent=done+" / "+GOALS.length;
+}
+function showTab(tab){
+currentTab=tab;
+document.querySelectorAll(".tab-btn").forEach((b,i)=>{
+b.classList.toggle("active",["hoy","menu","semana","informe","progreso","coach"][i]===tab);
+});
+const old=document.getElementById("chat-input-bar");if(old)old.remove();
+renderContent();
+}
+function renderContent(){
+const el=document.getElementById("content");
+if(currentTab==="hoy")el.innerHTML=renderHoy();
+else if(currentTab==="menu")el.innerHTML=renderMenu();
+else if(currentTab==="semana")el.innerHTML=renderSemana();
+else if(currentTab==="informe")el.innerHTML=renderInforme();
+else if(currentTab==="progreso")el.innerHTML=renderProgreso();
+else if(currentTab==="coach"){el.innerHTML=renderCoach();addChatBar();}
+bindEvents();updateHeader();updateSidebar();
+if(currentTab==="coach")scrollChatToBottom();
+}
+// Global state for recipe calculators
+let recipeState={};
+function recipeBoxHtml(stateKey,rKeys){
+let recipeHtml='';
+rKeys.forEach((rKey,ri)=>{
+const rec=RECETAS[rKey];
+if(!rec)return;
+const selIngIdx=parseInt(recipeState[stateKey+'_selIng_'+ri]||0);
+const inputVal=parseFloat(recipeState[stateKey+'_inputVal_'+ri]||0);
+const baseVal=rec.ing[selIngIdx]?.g||1;
+const mult=inputVal>0?inputVal/baseVal:1;
+const portions=inputVal>0?(mult).toFixed(2):1;
+recipeHtml+=`<div data-recipe-key="${rKey}" data-recipe-ri="${ri}" data-state-key="${stateKey}" style="margin-bottom:${ri<rKeys.length-1?'16px':'0'}">
+<div class="recipe-title">${rec.nombre}</div>
+<div style="font-size:10px;font-weight:600;color:var(--muted);margin:8px 0 4px;letter-spacing:0.04em">INGREDIENTES (1 ración)</div>
+${rec.ing.map((ing,j)=>`
+<div class="recipe-ing-row">
+<span class="recipe-ing-name">${ing.n}</span>
+<span class="recipe-ing-base">${ing.g}g</span>
+<span class="recipe-ing-result" data-ing-idx="${j}">${inputVal>0?Math.round(ing.g*mult)+'g':'—'}</span>
+</div>`).join('')}
+<div class="recipe-calc-row">
+<span class="recipe-calc-label">Si usas</span>
+<select class="recipe-ref-select" onchange="setRecipeIng('${stateKey}',${ri},this.value)">
+${rec.ing.map((ing,j)=>`<option value="${j}"${j===selIngIdx?' selected':''}>${ing.n}</option>`).join('')}
+</select>
+<input class="recipe-ref-input" type="number" step="1" min="0"
+value="${recipeState[stateKey+'_inputVal_'+ri]||''}"
+placeholder="${rec.ing[selIngIdx]?.g||'?'}g"
+onchange="setRecipeVal('${stateKey}',${ri},this.value)"/>
+</div>
+<div class="recipe-portions">${inputVal>0?('Ración × '+mult.toFixed(1)+' — para '+mult.toFixed(1)+' persona'+(mult.toFixed(1)!=='1.0'?'s':'')):'Escribe los gramos de un ingrediente para escalar'}</div>
+${rec.pasos?`<div style="font-size:10px;font-weight:600;color:var(--muted);margin:10px 0 6px;letter-spacing:0.04em">PREPARACIÓN</div>
+${rec.pasos.map((paso,pi)=>`
+<div style="display:flex;gap:8px;margin-bottom:7px;align-items:flex-start">
+<span style="flex-shrink:0;width:18px;height:18px;background:var(--blue-dim);border:1px solid var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:var(--blue)">${pi+1}</span>
+<span style="font-size:12px;color:var(--muted2);line-height:1.55">${paso}</span>
+</div>`).join('')}`:''}
+</div>`;
+});
+return recipeHtml;
+}
+function mealBlock(label,data,kcalClass,mealKey){
+const hasRecipes=Array.isArray(data.r)&&data.r.length>0;
+const stateKey=mealKey||label;
+const isOpen=recipeState[stateKey]===true;
+const refIdx=recipeState[stateKey+'_ref']||0;
+const refVal=recipeState[stateKey+'_val']||'';
+const recipeHtml=(hasRecipes&&isOpen)?recipeBoxHtml(stateKey,data.r):'';
+return `<div class="meal-row">
+<div class="meal-header">
+<span class="meal-name">${label}</span>
+<span class="meal-kcal ${kcalClass}">~${data.k} kcal</span>
+</div>
+<div class="meal-text">${data.t}</div>
+${hasRecipes?`<div class="recipe-toggle" onclick="toggleRecipe('${stateKey}')">
+📖 ${isOpen?'Ocultar receta':'Ver receta y calcular cantidades'}
+</div>
+${isOpen?'<div class="recipe-box open">'+recipeHtml+'</div>':''}`:''}
+</div>`;}
+function toggleRecipe(key){
+recipeState[key]=!recipeState[key];
+renderContent();
+}
+function setRecipeIng(key,ri,val){
+recipeState[key+'_selIng_'+ri]=parseInt(val);
+recipeState[key+'_inputVal_'+ri]='';
+updateRecipeResults(key,ri);
+}
+function setRecipeVal(key,ri,val){
+recipeState[key+'_inputVal_'+ri]=val;
+updateRecipeResults(key,ri);
+}
+function updateRecipeResults(key,ri){
+const box=document.querySelector('.recipe-box.open');
+if(!box)return;
+const stateKey=key;
+document.querySelectorAll('[data-recipe-key]').forEach(box=>{
+const rKey=box.getAttribute('data-recipe-key');
+const rIdx=parseInt(box.getAttribute('data-recipe-ri'));
+if(box.getAttribute('data-state-key')!==stateKey)return;
+const rec=RECETAS[rKey];
+if(!rec)return;
+const selIngIdx=parseInt(recipeState[stateKey+'_selIng_'+rIdx]||0);
+const inputVal=parseFloat(recipeState[stateKey+'_inputVal_'+rIdx]||0);
+const baseVal=rec.ing[selIngIdx]?.g||1;
+const mult=inputVal>0?inputVal/baseVal:1;
+box.querySelectorAll('[data-ing-idx]').forEach(el=>{
+const j=parseInt(el.getAttribute('data-ing-idx'));
+el.textContent=inputVal>0?Math.round(rec.ing[j].g*mult)+'g':'—';
+});
+const portEl=box.querySelector('.recipe-portions');
+if(portEl)portEl.textContent=inputVal>0?('Ración × '+mult.toFixed(1)+' — para '+mult.toFixed(1)+' persona'+(mult.toFixed(1)!=='1.0'?'s':'')):'';
+});
+}
+// ─── INFORME STATE ───────────────────────────────────────────────────────────
+var informeDay = null;
+function getInformeDay(){return informeDay||todayKey();}
+function saveInforme(k, field, val){
+if(!logs[k])logs[k]={};
+if(!logs[k].inf)logs[k].inf={};
+logs[k].inf[field]=val;
+saveStorage();
+}
+function getDayColor(k){
+var l=logs[k];
+if(!l)return'';
+var inf=l.inf||{};
+var goals=GOALS.filter(function(g){return l[g.id];}).length;
+var hasNote=inf.ejercicio||inf.dieta||inf.nota;
+if(goals===4&&hasNote)return'verde';
+if(goals>=2||hasNote)return'amarillo';
+if(goals>0)return'amarillo';
+return'';
+}
+function getCumplimiento(k){
+var l=logs[k]||{};
+var inf=l.inf||{};
+var gDone=GOALS.filter(function(g){return l[g.id];}).length;
+var pct=Math.round(gDone/GOALS.length*100);
+return{gDone:gDone,pct:pct,ejercicio:inf.ejercicio||'',dieta:inf.dieta||'',
+sensacion:inf.sensacion||0,nota:inf.nota||''};
+}
+function setSensacion(k,val){
+saveInforme(k,'sensacion',val);
+renderContent();
+}
+function setSensacionBtn(el){
+var k=getInformeDay();
+['ejercicio','dieta','nota'].forEach(function(f){
+var fe=document.getElementById('inf-'+f);
+if(fe&&fe.value)saveInforme(k,f,fe.value);
+});
+var val=parseInt(el.getAttribute('data-sensacion'));
+setSensacion(k,val);
+}
+function saveInformeField(k,field){
+var el=document.getElementById('inf-'+field);
+if(el)saveInforme(k,field,el.value);
+}
+function saveAllInforme(k){
+['ejercicio','dieta','nota'].forEach(function(f){
+var el=document.getElementById('inf-'+f);
+if(el)saveInforme(k,f,el.value);
+});
+renderContent();
+}
+function saveAllInformeActive(){
+saveAllInforme(getInformeDay());
+}
+function selectInformeDay(el){
+var k=typeof el==='string'?el:el.getAttribute('data-k');
+informeDay=k;
+renderContent();
+}
+function renderInforme(){
+var tk=todayKey();
+var activeKey=getInformeDay();
+var inf=logs[activeKey]&&logs[activeKey].inf?logs[activeKey].inf:{};
+var tl=logs[activeKey]||{};
+var gDone=GOALS.filter(function(g){return tl[g.id];}).length;
+var start=new Date('2026-09-05');
+var today=new Date(tk+'T12:00:00');
+var calDays=[];
+var startDow=start.getDay()===0?6:start.getDay()-1;
+for(var e=0;e<startDow;e++)calDays.push({empty:true});
+var cur=new Date(start);
+var end=new Date(today);end.setDate(end.getDate()+1);
+while(cur<=end){
+var k2=cur.toISOString().split('T')[0];
+var isFuture=cur>today;
+calDays.push({k:k2,num:cur.getDate(),color:isFuture?'futuro':getDayColor(k2),
+isToday:k2===tk,active:k2===activeKey,isFuture:isFuture});
+cur.setDate(cur.getDate()+1);
+}
+var calHtml='<div class="cal-header">'+
+['L','M','X','J','V','S','D'].map(function(d){return'<div class="cal-hday">'+d+'</div>';}).join('')+
+'</div><div class="cal-grid">';
+calDays.forEach(function(d){
+if(d.empty){calHtml+='<div></div>';return;}
+var cls='cal-day'+(d.color?' '+d.color:'')+(d.isToday&&!d.active?' today':'')+(d.active?' active today':'')+(d.isFuture?' futuro':'');
+var onclick=d.isFuture?'':'onclick="selectInformeDay(this)" data-k="'+d.k+'"';
+calHtml+='<div class="'+cls+'" '+onclick+'>'+
+'<span class="cal-day-num">'+d.num+'</span>'+
+'<span class="cal-day-dot"></span></div>';
+});
+calHtml+='</div>';
+var weekStart=new Date('2026-09-05');
+var weeklyHtml='';
+for(var w=0;w<8;w++){
+var ws=new Date(weekStart);ws.setDate(ws.getDate()+w*7);
+var we=new Date(ws);we.setDate(we.getDate()+6);
+if(ws>today)break;
+var wLabel='Semana '+(w+1)+' ('+ws.getDate()+' '+ws.toLocaleDateString('es-ES',{month:'short'})+')';
+var wDays=0,wTotal=0,wNotes=[];
+var wCur=new Date(ws);
+while(wCur<=we&&wCur<=today){
+var wk=wCur.toISOString().split('T')[0];
+var wl=logs[wk]||{};
+wTotal++;
+var wg=GOALS.filter(function(g){return wl[g.id];}).length;
+wDays+=wg;
+if(wl.inf&&wl.inf.nota)wNotes.push(wCur.toLocaleDateString('es-ES',{weekday:'short'})+': '+wl.inf.nota);
+wCur.setDate(wCur.getDate()+1);
+}
+var wPct=wTotal>0?Math.round(wDays/(wTotal*GOALS.length)*100):0;
+var wColor=wPct>=80?'#16A34A':wPct>=50?'#d97706':'var(--red)';
+weeklyHtml+='<div class="semana-resumen">'+
+'<div class="sr-header"><span class="sr-label">'+wLabel+'</span>'+
+'<span class="sr-pct" style="color:'+wColor+'">'+wPct+'%</span></div>'+
+'<div class="sr-bar"><div class="sr-bar-fill" style="width:'+wPct+'%;background:'+wColor+'"></div></div>'+
+'<div class="sr-detail">'+
+GOALS.map(function(g){
+var gCount=0,gTotal=0;
+var c2=new Date(ws);
+while(c2<=we&&c2<=today){
+var c2k=c2.toISOString().split('T')[0];
+if(logs[c2k]&&logs[c2k][g.id])gCount++;
+gTotal++;c2.setDate(c2.getDate()+1);
+}
+return g.emoji+' '+g.label+': '+gCount+'/'+gTotal;
+}).join(' · ')+
+(wNotes.length>0?'<br><br><strong style="color:rgba(var(--ink),0.6)">Notas:</strong> '+wNotes.join(' | '):'')+'</div></div>';
+}
+var cum=getCumplimiento(activeKey);
+var dayLabel=activeKey===tk?'Hoy':new Date(activeKey+'T12:00:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+return '<span class="slabel">Calendario de cumplimiento</span>'+
+'<div style="background:rgba(var(--ink),0.04);border:1px solid rgba(var(--ink),0.08);border-radius:18px;padding:14px;margin-bottom:10px;backdrop-filter:blur(10px)">'+
+calHtml+'</div>'+
+'<span class="slabel">Registro del día — '+dayLabel+'</span>'+
+'<div style="background:rgba(var(--ink),0.04);border:1px solid rgba(var(--ink),0.08);border-radius:18px;padding:14px;margin-bottom:10px;">'+
+'<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">'+
+GOALS.map(function(g){
+var done=tl[g.id];
+return '<span style="font-size:11px;padding:4px 10px;border-radius:99px;'+
+'background:'+(done?'rgba(var(--acc),0.12)':'rgba(var(--ink),0.05)')+';'+
+'border:1px solid '+(done?'rgba(var(--acc),0.3)':'rgba(var(--ink),0.08)')+';'+
+'color:'+(done?'var(--lime)':'rgba(var(--ink),0.35)')+'">'+
+g.emoji+' '+g.label+'</span>';
+}).join('')+'</div>'+
+'<div class="inf-field">'+
+'<span class="inf-field-label">🏃 Ejercicio — ¿qué hiciste exactamente?</span>'+
+'<textarea class="inf-textarea" id="inf-ejercicio" placeholder="Ej: 7 km trotando por el parque, 45 min. Me costó pero acabé bien..." data-field="ejercicio">'+cum.ejercicio+'</textarea>'+
+'</div>'+
+'<div class="inf-field">'+
+'<span class="inf-field-label">🍽️ Dieta — ¿seguiste el menú?</span>'+
+'<textarea class="inf-textarea" id="inf-dieta" placeholder="Ej: Seguí todo menos la cena, que cambié por tortilla..." data-field="dieta">'+cum.dieta+'</textarea>'+
+'</div>'+
+'<div class="inf-field">'+
+'<span class="inf-field-label">💪 ¿Cómo te sentiste físicamente?</span>'+
+'<div class="inf-rating">'+
+[1,2,3,4,5].map(function(n){
+return '<span class="inf-star'+(cum.sensacion>=n?' active':'')+'" data-sensacion="'+n+'" onclick="setSensacionBtn(this)">'+
+(n<=2?'😓':n<=3?'😐':n<=4?'💪':'🔥')+'</span>';
+}).join('')+
+'</div></div>'+
+'<div class="inf-field">'+
+'<span class="inf-field-label">📝 Nota libre del día</span>'+
+'<textarea class="inf-textarea" id="inf-nota" placeholder="Cualquier cosa que quieras recordar de este día..." data-field="nota">'+cum.nota+'</textarea>'+
+'</div>'+
+'<button class="inf-save-btn" onclick="saveAllInformeActive()">💾 Guardar informe del día</button>'+
+'</div>'+
+'<span class="slabel">Resumen semanal</span>'+
+weeklyHtml;
+}
+function buildDayPills(activeKey){
+var html='';
+for(var i=6;i>=0;i--){
+var d=new Date();
+d.setDate(d.getDate()-i);
+var k=d.toISOString().split('T')[0];
+var isActive=k===activeKey;
+var hasDone=logs[k]&&GOALS.some(function(g){return logs[k][g.id];});
+var label=i===0?'Hoy':i===1?'Ayer':d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric'}).replace('.',' ');
+var dot=hasDone&&!isActive?'<span style="position:absolute;top:3px;right:5px;width:5px;height:5px;background:var(--lime);border-radius:50%;display:block"></span>':'';
+var bg=isActive?'var(--lime)':'rgba(var(--ink),0.06)';
+var border=isActive?'var(--lime)':'rgba(var(--ink),0.12)';
+var color=isActive?'var(--on-accent)':'rgba(var(--ink),0.7)';
+var fw=isActive?'700':'500';
+html+='<button onclick="selectDay(this)" data-k="'+k+'" ';
+html+='style="flex-shrink:0;padding:7px 14px;border-radius:99px;';
+html+='border:1px solid '+border+';background:'+bg+';color:'+color+';';
+html+='font-size:12px;font-weight:'+fw+';cursor:pointer;font-family:inherit;white-space:nowrap;position:relative;">';
+html+=label+dot+'</button>';
+}
+return html;
+}
+function renderHoy(){
+const di=getDayIdx();
+const plan=SEMANA_DATA[selectedDay!==null?getDayIdxForKey(selectedDay):di];
+const menu=MENU_DATA[selectedDay!==null?getDayIdxForKey(selectedDay):di];
+const activeKey=selectedDay||todayKey();
+const tl=logs[activeKey]||{};
+const total=mealTotal(menu);
+const typeClass="tipo-"+plan.tipo;
+return `
+<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px;scrollbar-width:none;" id="day-pills">
+${buildDayPills(activeKey)}
+</div>
+<span class="slabel">${activeKey===todayKey()?'Entreno de hoy':'Entreno — '+new Date(activeKey+'T12:00:00').toLocaleDateString("es-ES",{weekday:"long",day:"numeric"})}</span>
+<div class="entreno-card ${typeClass}">
+<div class="ec-top">
+<span class="ec-emoji">${plan.emoji}</span>
+<div class="ec-info">
+<div class="ec-title">${plan.titulo}</div>
+<div class="ec-meta">
+${plan.dur!=="—"?`<span class="ec-dur">${plan.dur}</span>`:""}
+${plan.kcalQ>0?`<span class="ec-kcal">~${plan.kcalQ} kcal</span>`:""}
+${plan.hora?`<span class="ec-hora">${plan.hora}</span>`:""}
+</div>
+</div>
+</div>
+${plan.golf?`<div class="ec-golf">${plan.golf}</div>`:""}
+${plan.desc?`<div class="ec-desc">${plan.desc}</div>`:""}
+${plan.tip?`<div class="ec-tip">💡 ${plan.tip}</div>`:""}
+</div>
+<span class="slabel">Menú Emen4Sport — ${menu.dia}</span>
+<div class="menu-card">
+${mealBlock("Desayuno · 08:00",Object.assign({},menu.d,{r:[]}),"blue","hoy_d")}
+${menu.tp?mealBlock("Tentempie · 10:30",Object.assign({},menu.tp,{r:[]}),"orange","hoy_tp"):""}
+${menu.pa?mealBlock("Post actividad · 12:30",Object.assign({},menu.pa,{r:[]}),"purple","hoy_pa"):""}
+${mealBlock("Comida · 14:30",menu.c,"blue","hoy_c")}
+${menu.m?mealBlock("Merienda pre-actividad · 18:00",Object.assign({},menu.m,{r:[]}),"orange","hoy_m"):""}
+${mealBlock("Cena · 22:45",menu.n,"purple","hoy_n")}
+<div class="menu-total"><span class="mt-label">Total del día</span><span class="mt-val">${total} kcal</span></div>
+</div>
+<span class="slabel">Metas${activeKey!==todayKey()?' — '+new Date(activeKey+'T12:00:00').toLocaleDateString("es-ES",{weekday:"long",day:"numeric"}):''}</span>
+<div class="goal-list">
+${GOALS.map(g=>`<div class="goal-row${tl[g.id]?' done':''}" onclick="toggleGoalForDay('${g.id}','${activeKey}')">
+<div class="goal-check">${tl[g.id]?"✓":""}</div>
+<span class="goal-emoji">${g.emoji}</span>
+<span class="goal-text">${g.label}</span>
+</div>`).join("")}
+</div>
+<span class="slabel">Peso${activeKey!==todayKey()?' — '+new Date(activeKey+'T12:00:00').toLocaleDateString("es-ES",{weekday:"long",day:"numeric"}):''}</span>
+<div class="weight-section">
+<div class="ws-label">Mañana, en ayunas, siempre en las mismas condiciones</div>
+<div class="ws-row">
+<input class="ws-input" type="number" step="0.1" min="60" max="150"
+value="${tl.w||''}" placeholder="—" id="weight-input"
+onchange="saveWeight(this.value)" onblur="saveWeight(this.value)"/>
+<span class="ws-unit">kg</span>
+${tl.w&&tl.w<PESO_INICIAL?`<span class="ws-lost">−${(PESO_INICIAL-tl.w).toFixed(1)} kg</span>`:""}
+</div>
+<div class="ws-goal">Inicio ${PESO_INICIAL} kg · Objetivo 80 kg · Quedan ${tl.w?Math.max(0,tl.w-80).toFixed(1):"?"} kg</div>
+</div>`;}
+function renderMenuBase(){
+const di=getDayIdx();
+const mdi=menuDay!==null?menuDay:di;
+const menu=MENU_DATA[mdi];
+const total=mealTotal(menu);
+return `
+<div class="day-selector">
+${DIAS_SHORT.map((d,i)=>`<button class="day-btn${mdi===i?' active':''}" onclick="setMenuDay(${i})">${d}${i===di?" ·":""}</button>`).join("")}
+</div>
+<div class="menu-card">
+${mealBlock("Desayuno · 08:00",Object.assign({},menu.d,{r:[]}),"blue","menu_d_"+mdi)}
+${menu.tp?mealBlock("Tentempie · 10:30",Object.assign({},menu.tp,{r:[]}),"orange","menu_tp_"+mdi):""}
+${menu.pa?mealBlock("Post actividad · 12:30",Object.assign({},menu.pa,{r:[]}),"purple","menu_pa_"+mdi):""}
+${mealBlock("Comida · 14:30",menu.c,"blue","menu_c_"+mdi)}
+${menu.m?mealBlock("Merienda pre-actividad · 18:00",Object.assign({},menu.m,{r:[]}),"orange","menu_m_"+mdi):""}
+${mealBlock("Cena · 22:45",menu.n,"purple","menu_n_"+mdi)}
+<div class="menu-total"><span class="mt-label">Total ${menu.dia}</span><span class="mt-val">${total} kcal</span></div>
+</div>
+<div class="info-box orange">
+<div class="info-title">Notas Emen4Sport</div>
+<div class="info-body">
+<strong>Desayunos:</strong> intercambiables entre sí<br>
+<strong>Comidas mar/jue:</strong> tienen más hidratos, también intercambiables entre sí<br>
+<strong>Entrenos 7:10h:</strong> desayuna a las 6:00-6:15h<br>
+<strong>Entre horas:</strong> gelatinas 0% si tienes hambre<br>
+<strong>Fines de semana:</strong> mantén la estructura
+</div>
+</div>`;}
+function renderSemana(){
+const di=getDayIdx();
+let html=`
+<div class="info-box lime" style="margin-bottom:12px">
+<div class="info-title">Semana estándar</div>
+<div class="info-body">
+🏋️ <strong>Mar + Jue</strong> — Funcional Emen4Sport, 7:10h<br>
+🚴 <strong>Lun + Mié</strong> — Spinning<br>
+⛳ <strong>Vie</strong> — Entrenamiento golf, 17:00h<br>
+⛳ <strong>Sáb o Dom</strong> — Ronda de golf (andando sin buggy)
+</div>
+</div>`;
+SEMANA_DATA.forEach((d,i)=>{
+const isOpen=openSemana===i;
+const isToday=i===di;
+html+=`<div class="semana-item${isToday?' today':''}" onclick="toggleSemana(${i})">
+<div class="semana-top">
+<div class="semana-left">
+<span class="semana-emoji">${d.emoji}</span>
+<div>
+<div style="display:flex;gap:5px;align-items:center">
+<span class="semana-day">${DIAS_SHORT[i]}</span>
+${isToday?'<span class="semana-hoy">HOY</span>':""}
+${d.hora?`<span class="semana-hora">${d.hora}</span>`:""}
+</div>
+<div class="semana-titulo">${d.titulo}</div>
+</div>
+</div>
+<span class="semana-toggle">${isOpen?"▲":"▼"}</span>
+</div>
+${isOpen?`<div class="semana-body">
+${d.golf?`<div class="ec-golf">${d.golf}</div>`:""}
+${d.desc?`<div class="ec-desc">${d.desc}</div>`:""}
+${d.tip?`<div class="ec-tip">💡 ${d.tip}</div>`:""}
+</div>`:""}
+</div>`;});
+return html;}
+function renderProgresoBase(){
+const last7=getLast7();
+const wh=getWeightHistory();
+const vals=Object.values(logs);
+const barsHtml=last7.map(d=>{
+const pct=d.done/GOALS.length;
+const col=pct===1?"#16A34A":pct>=0.5?"#eab308":pct>0?"var(--orange)":"var(--bg3)";
+const h=Math.max(pct*100,pct>0?12:0);
+return `<div class="bar-col">
+<div class="bar-num">${d.done}/${GOALS.length}</div>
+<div class="bar-track"><div class="bar-fill" style="height:${h}%;background:${col}"></div></div>
+<div class="bar-label">${d.label}</div>
+</div>`;}).join("");
+let weightHtml="";
+if(wh.length<2){
+weightHtml=`<div class="empty-state">Anota tu peso cada mañana<br>para ver tu evolución aquí</div>`;
+} else {
+const last=wh[wh.length-1][1].w;
+const totalLost=Math.max(0,PESO_INICIAL-last).toFixed(1);
+const remaining=Math.max(0,last-80).toFixed(1);
+const rows=wh.slice(-14).map(([date,v],i,arr)=>{
+const prev=i>0?arr[i-1][1].w:null;
+const diff=prev?(v.w-prev).toFixed(1):null;
+return `<div class="wl-row">
+<span class="wl-date">${new Date(date+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"})}</span>
+<span class="wl-val">${v.w} kg</span>
+${diff!==null?`<span class="wl-diff ${diff<0?'down':'up'}">${diff<0?"↓":"↑"} ${Math.abs(diff)}</span>`:""}
+</div>`;}).join("");
+weightHtml=`
+<div class="summary-card">
+<div class="summary-main">−${totalLost} kg desde el inicio</div>
+<div class="summary-sub">Inicio ${PESO_INICIAL} kg · Objetivo 80 kg · Quedan −${remaining} kg</div>
+</div>
+<div class="weight-log">${rows}</div>`;}
+const statsData=[
+{e:"🏆",l:"Días perfectos",n:vals.filter(v=>GOALS.every(g=>v[g.id])).length},
+{e:"🏋️",l:"Entrenos",n:vals.filter(v=>v.ejercicio).length},
+{e:"🍽️",l:"Días dieta",n:vals.filter(v=>v.dieta).length},
+{e:"💧",l:"Hidratación",n:vals.filter(v=>v.agua).length},
+];
+return `
+<span class="slabel">Últimos 7 días</span>
+<div class="info-box" style="padding:14px 10px;margin-bottom:10px">
+<div class="bar-chart">${barsHtml}</div>
+</div>
+<span class="slabel">Evolución del peso</span>
+${weightHtml}
+<span class="slabel">Estadísticas</span>
+<div class="stats-grid">
+${statsData.map(s=>`<div class="stat-card">
+<div class="stat-emoji">${s.e}</div>
+<div class="stat-num">${s.n}</div>
+<div class="stat-label">${s.l}</div>
+</div>`).join("")}
+</div>`;}
+function renderCoach(){
+const bubblesHtml=msgs.map(m=>`
+<div style="display:flex;justify-content:${m.role==="user"?"flex-end":"flex-start"}">
+<div class="bubble ${m.role}">${m.content.replace(/\n/g,"<br>")}</div>
+</div>`).join("");
+const suggestions=msgs.length<=2?`
+<span class="slabel">Preguntas frecuentes</span>
+${["Opciones para merendar hoy","¿Qué como hoy?","Snacks para picar entre horas","¿Cuánto pesan cocinados el arroz o las legumbres?","¿Cuánto me queda para los 80 kg?"]
+.map(q=>`<div class="suggestion" onclick="setSuggestion('${q.replace(/'/g,"\\'")}')">	${q}</div>`).join("")}`:"";
+return `<div id="chat-content">${bubblesHtml}
+${chatLoading?'<div style="display:flex"><div class="bubble assistant" style="color:var(--muted)">Escribiendo...</div></div>':""}
+<div id="chat-end"></div>
+</div>${suggestions}`;}
+function addChatBar(){
+const bar=document.createElement("div");
+bar.id="chat-input-bar";
+bar.innerHTML=`<div class="chat-row">
+<input id="chat-input" placeholder="Pregúntame lo que necesites…"/>
+<button id="chat-send" onclick="sendChat()">↑</button>
+</div>`;
+document.body.appendChild(bar);
+document.getElementById("chat-input").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
+}
+function scrollChatToBottom(){setTimeout(()=>{const e=document.getElementById("chat-end");if(e)e.scrollIntoView({behavior:"smooth"});},100);}
+function setSuggestion(q){const inp=document.getElementById("chat-input");if(inp)inp.value=q;}
+function lastWeight(){const ks=Object.keys(logs).filter(function(k){return logs[k]&&logs[k].w}).sort();return ks.length?logs[ks[ks.length-1]].w:null;}
+function coachReply(t){
+const x=norm(t),di=getDayIdx(),m=MENU_DATA[di];
+const has=function(){for(var i=0;i<arguments.length;i++)if(x.indexOf(arguments[i])>=0)return true;return false;};
+const snk=function(n){return SNACKS.slice(0,n).map(function(a){return "• "+a[0]+" ("+a[1]+" kcal): "+a[2]}).join("\n");};
+if(has("meriend","merend"))return "Merienda de hoy ("+m.dia+"): "+(m.m?m.m.t:"el plan no marca merienda hoy")+".\n\nSi te apetece algo más:\n"+snk(4);
+if(has("snack","picar","pico","hambre","ansiedad","estres","apetece"))return "Opciones para picar entre horas:\n"+snk(6)+"\n\nTambién valen las gelatinas 0%.";
+if(has("desayun"))return "Desayuno de hoy: "+m.d.t+".";
+if(has("cena"))return "Cena de hoy: "+m.n.t+".";
+if(has("comida","comer","menu","hoy"))return "Hoy ("+m.dia+"):\n• Desayuno: "+m.d.t+(m.pa?"\n• Post actividad: "+m.pa.t:"")+"\n• Comida: "+m.c.t+(m.m?"\n• Merienda: "+m.m.t:"")+"\n• Cena: "+m.n.t;
+if(has("sustitu","cambiar","en vez","alternativa","variar","receta"))return "Para variar: en Menú → Recetario tienes 40 recetas de tus planes y la Guía del plan general con las raciones equivalentes (carne, pescado, huevos, legumbre, patata, arroz...).";
+if(has("crudo","cocinad","cocido","cocida"))return "Crudo → cocinado: legumbres ×2,5 · patatas ×1,05 · pasta ×2 · arroz ×3. En Menú → Recetario → Crudo vs cocinado tienes la calculadora.";
+if(has("peso","bajar","kilo","kg","queda","adelgaz")){const w=lastWeight();return w?("Tu último peso registrado: "+w+" kg. Objetivo: 80 kg, te quedan "+Math.max(0,w-80).toFixed(1)+" kg. Pésate por la mañana, en ayunas y en las mismas condiciones."):"Aún no tienes peso registrado. Anótalo en Hoy, por la mañana y en ayunas.";}
+if(has("pierna","agujeta","duele","dolor"))return "Agujetas tras el funcional: camina o pedalea suave, bebe agua, estira sin forzar y duerme bien. Si el dolor es agudo, en una articulación o no mejora en 2-3 días, consulta con Emen o un fisio.";
+if(has("calent"))return "Antes de golf: 5-10 min de movilidad (cadera, hombros, columna torácica), unos swings lentos con el hierro y luego aumenta el ritmo.";
+if(has("swing"))return "Esto mejor se lo preguntas a tu entrenador de Emen: ellos saben qué ejercicios te tocan.";
+return "Aquí no tengo IA conectada, pero puedo ayudarte con: merienda, comida, cena, snacks, peso, crudo/cocinado o cómo variar el menú.";
+}
+function sendChat(){
+const inp=document.getElementById("chat-input");
+if(!inp||!inp.value.trim())return;
+const text=inp.value.trim();inp.value="";
+msgs.push({role:"user",content:text});
+msgs.push({role:"assistant",content:coachReply(text)});
+saveStorage();renderContent();scrollChatToBottom();
+}
+function bindEvents(){
+}
+function toggleGoal(id){
+const tk=todayKey();
+if(!logs[tk])logs[tk]={};
+logs[tk][id]=!logs[tk][id];
+saveStorage();renderContent();
+}
+function toggleSemana(i){openSemana=openSemana===i?null:i;renderContent();}
+function setMenuDay(i){menuDay=i;renderContent();}
+window.addEventListener('load', initApp);
+</script>
+</body>
+</html>
