@@ -7,33 +7,37 @@
 <title>Mi Caddie</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--bg:#eef3f0;--card:#fff;--ink:#10201c;--mut:#5c6f6a;--acc:#0f766e;--deep:#0b2e2a;--gold:#c9a227;--warn:#b45309;--line:#dde7e2;--shadow:0 10px 30px rgba(11,46,42,.10)}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#e7f0ec,#f6f8f7 320px);color:var(--ink)}
-header{background:radial-gradient(600px 300px at 85% -60px,rgba(201,162,39,.35),transparent),linear-gradient(135deg,#0b2e2a,#0f4a42);color:#fff;padding:34px 20px 26px;border-radius:0 0 28px 28px;box-shadow:var(--shadow)}
-header .brand{display:flex;align-items:center;gap:14px;max-width:860px;margin:0 auto}
-header .flag{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:24px}
-header h1{margin:0;font-size:30px;letter-spacing:-.5px}header p{margin:3px 0 0;color:#bfe3dd;font-size:14px}
-main{max-width:860px;margin:0 auto;padding:18px 14px}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);margin:26px 6px 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:12px;box-shadow:0 4px 18px rgba(11,46,42,.06)}
-.decision{border-left:6px solid var(--gold)}
-.tag{display:inline-block;background:#e6f4f1;color:var(--acc);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin-bottom:8px}
-.mut{color:var(--mut);font-size:14px;line-height:1.45}
-button{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;border:0;border-radius:14px;padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(15,118,110,.25)}
-button:active{transform:scale(.98)}button.ghost{background:#eef2f1;color:var(--ink);box-shadow:none}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.folder h3{margin:0 0 4px;font-size:18px}
-ul{margin:10px 0 0;padding:0;list-style:none}li{margin:8px 0;background:#f4f8f6;border-radius:12px;padding:9px 12px}
-input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:14px;font-size:16px;margin:4px 0 10px;background:#fbfdfc}
-input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);vertical-align:-3px}
-footer{color:var(--mut);font-size:13px;text-align:center;padding:28px}
-#loginCard{margin-top:-8px}
-@media(prefers-color-scheme:dark){:root{--bg:#0c1715;--card:#15241f;--ink:#e8f2ee;--mut:#9db4ac;--line:#243a33}body{background:linear-gradient(180deg,#0c1715,#0a120f)}li{background:#1a2c26}input,select{background:#10201b;color:var(--ink)}button.ghost{background:#223830;color:var(--ink)}}
+:root{--ink:#0d1f1a;--mut:#64766f;--acc:#0f766e;--gold:#c9a227;--card:#fff;--line:#e3ebe7}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,sans-serif;color:var(--ink);background:#f2f5f3}
+header{position:relative;overflow:hidden;background:linear-gradient(160deg,#08231f,#0d4a3f 70%);color:#fff;padding:44px 22px 54px;border-radius:0 0 36px 36px}
+header:after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border:2px solid rgba(201,162,39,.45);border-radius:50%}
+header:before{content:"";position:absolute;right:-20px;top:-20px;width:160px;height:160px;border:2px solid rgba(255,255,255,.14);border-radius:50%}
+.brand{max-width:860px;margin:0 auto;position:relative;z-index:1}
+.kicker{color:var(--gold);font-weight:800;letter-spacing:.22em;font-size:12px;text-transform:uppercase}
+header h1{margin:8px 0 6px;font-size:52px;line-height:.95;letter-spacing:-2px}
+header h1 em{color:var(--gold);font-style:normal}
+header p{margin:0;color:#c4e6dd;font-size:15px}
+main{max-width:860px;margin:-30px auto 0;padding:0 14px 20px;position:relative;z-index:2}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:var(--mut);margin:28px 8px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:12px;box-shadow:0 14px 34px rgba(8,35,31,.10)}
+.decision{border:0;border-top:5px solid var(--gold)}
+.decision strong{font-size:18px;letter-spacing:-.3px}
+.tag{display:inline-block;background:#0d4a3f;color:#d9f2e9;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.mut{color:var(--mut);font-size:14px;line-height:1.5}
+button{background:#0d4a3f;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer}
+button:active{transform:scale(.97)}button.ghost{background:#e9f0ed;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:12px}
+.folder h3{margin:0 0 4px;font-size:21px;letter-spacing:-.5px}
+ul{margin:12px 0 0;padding:0;list-style:none}li{margin:8px 0;background:#f3f7f5;border-radius:14px;padding:10px 13px}
+input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:16px;font-size:16px;margin:4px 0 10px;background:#fbfdfc}
+input[type=checkbox]{width:19px;height:19px;accent-color:#0d4a3f;vertical-align:-4px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:30px}
+@media(prefers-color-scheme:dark){:root{--ink:#e9f3ef;--mut:#9db4ac;--card:#14241f;--line:#243a33}body{background:#0a1512}li{background:#1a2c26}input,select{background:#10201b;color:var(--ink)}button.ghost{background:#223830;color:var(--ink)}}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="flag">⛳</div><div><h1>Mi Caddie</h1><p>Bob, director de operaciones · Nada se mueve sin tu OK</p></div></div></header>
+<header><div class="brand"><div class="kicker">Borja × Bob</div><h1>Mi <em>Caddie</em></h1><p>Tu equipo trabaja. Tú das el OK.</p></div></header>
 <main>
 <div class="card" id="loginCard">
 <strong>Sincronización iPhone · iPad</strong>
