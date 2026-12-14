@@ -3,9 +3,9 @@
  "display": "standalone",
  "icons": [
   {
-   "src": "https://muse.ai/files/1518946644634427/1227444246655364/c47pgau57forlvj121sn2irx/apple-touch-icon.png",
-   "sizes": "180x180",
-   "type": "image/png",
+   "src": "icon.svg",
+   "sizes": "512x512",
+   "type": "image/svg+xml",
    "purpose": "any"
   }
  ],
