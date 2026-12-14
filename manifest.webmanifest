@@ -3,9 +3,9 @@
  "display": "standalone",
  "icons": [
   {
-   "src": "icon.svg",
-   "sizes": "512x512",
-   "type": "image/svg+xml",
+   "src": "ea9dd60c-962c-c5b3-f96a-6b137149456b.png",
+   "sizes": "180x180",
+   "type": "image/png",
    "purpose": "any"
   }
  ],
